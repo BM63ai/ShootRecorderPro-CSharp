@@ -1,26 +1,19 @@
-# Shoot Recorder Mobile
+# Shoot Recorder Pro
 
-Mobile-first HTML version of Shoot Recorder for GitHub Pages.
+A responsive, local-first photography shoot recorder for Model, Wedding, Landscape, Street & Night, Wildlife, Sports, Product and Property work.
 
-## Files
+## Run locally
 
-- `index.html` is the main launch file.
-- `style.css` contains the portrait mobile layout.
-- `script.js` contains the preserved Shoot Recorder app logic.
-- `icon.svg`, `icon-192.png`, `icon-512.png`, and `apple-touch-icon.png` provide the app icon.
+The app has no build step or external dependencies. From this folder, start any static web server, for example:
 
-## GitHub Pages
+```powershell
+python -m http.server 8080
+```
 
-Enable Pages from:
+Then open `http://localhost:8080`. Opening `index.html` directly also works in most browsers, but a local server gives consistent IndexedDB and download behaviour.
 
-`Settings -> Pages -> Deploy from a branch -> main -> / root`
+## Data and privacy
 
-The published app will be available at:
+Records are stored locally in IndexedDB. Selected images are compressed in the browser and embedded in JSON backups. Older records without a category are treated as Model records, and version-2 image records remain readable. The app performs no network requests and never transmits wildlife location data.
 
-`https://BM63ai.github.io/ShootRecorderMobile/`
-
-## Data
-
-The app stores records locally in the browser using IndexedDB. This repository does not include private databases, exported backups, or real shoot data.
-
-Selected shoot images are compressed in the browser and embedded directly in JSON backups as Base64 image data. This avoids relying on temporary blob URLs or local phone file paths. Older folder-reference backups are still read for compatibility, but new exports use embedded image data.
+See [FIELD_GUIDE.md](FIELD_GUIDE.md) for every category field and dropdown option.

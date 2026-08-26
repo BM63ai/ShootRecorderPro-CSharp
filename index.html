@@ -1,514 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <meta name="theme-color" content="#111111" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Shoot Log" />
-  <title>Shoot Recorder</title>
-  <link rel="icon" href="icon-512.png" type="image/png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.webmanifest?v=20260823-ipad-mini-release-align" />
-  <link rel="stylesheet" href="style.css?v=20260824-ipad-dropdown-delete-target" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111315">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Shoot Recorder Pro">
+  <title>Shoot Recorder Pro</title>
+  <link rel="icon" href="icon-512.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand-logo" aria-label="Shoot Recorder">
-        <img class="brand-icon" src="icon-512.png" alt="" aria-hidden="true" />
-        <span class="brand-text">Shoot Recorder</span>
-      </div>
-      <div class="topbar-actions">
-        <button id="newShootBtn" class="nav-button small active" type="button">Clear Entry</button>
-        <button id="topSaveShootBtn" class="primary small top-save-shoot" type="button">Save Entry</button>
-        <button id="topClearFormBtn" class="secondary small top-clear-form" type="button">Clear Form</button>
-        <button id="topClearImagesBtn" class="secondary small top-clear-images" type="button">Clear Images</button>
-        <nav class="tabs" aria-label="Views">
-          <button id="registerTab" class="tab" type="button">Directory</button>
-        </nav>
-        <button id="databaseTab" class="tab" type="button">Load / Save</button>
-      </div>
+      <button class="brand" id="homeBtn" type="button" aria-label="Photography Type home">
+        <img src="icon-512.png" alt=""><span>Shoot Recorder Pro</span>
+      </button>
+      <nav id="appNav" aria-label="Application" hidden>
+        <button id="newBtn" type="button">Clear Entry</button>
+        <button id="saveTopBtn" class="primary" type="button">Save Entry</button>
+        <button id="clearFormTopBtn" type="button">Clear Form</button>
+        <button id="clearImagesTopBtn" type="button">Clear Images</button>
+        <button id="directoryBtn" type="button">Directory</button>
+        <button id="dataBtn" type="button">Load / Save</button>
+        <button id="guideBtn" type="button">Field Guide</button>
+        <button id="typeBtn" type="button">Photography Type</button>
+      </nav>
     </header>
 
     <main>
-      <section id="formPanel" class="panel view active">
+      <section id="chooserView" class="view active chooser" aria-labelledby="chooserTitle">
+        <div class="chooser-head"><h1 id="chooserTitle">Select Photography Type</h1><p>Choose a subject to open the correct shoot recorder</p></div>
+        <div id="categoryCards" class="category-grid" role="radiogroup" aria-label="Photography type"></div>
+        <div class="chooser-actions">
+          <label class="remember"><input id="rememberCategory" type="checkbox"> Remember My Selection</label>
+          <button id="continueBtn" class="primary" type="button" disabled>Continue</button>
+        </div>
+      </section>
 
+      <section id="formView" class="view">
         <form id="shootForm">
-          <input type="hidden" id="shootId" />
-          <button id="prevShootBtn" class="edit-nav-arrow edit-nav-prev" type="button" aria-label="Previous Shoot">&#9664;</button>
-          <button id="nextShootBtn" class="edit-nav-arrow edit-nav-next" type="button" aria-label="Next Shoot">&#9654;</button>
-
-          <section class="form-section">
-            <h2 id="formTitle">Shoot Details</h2>
-            <div class="form-grid">
-              <label>
-                Shoot Title
-                <input id="title" type="text" placeholder="E.G. Studio Portrait Session" required />
-              </label>
-              <label>
-                Client
-                <input id="client" type="text" placeholder="Client Name Or Brand" />
-              </label>
-              <label class="date-picker-field">
-                Date
-                <span class="date-input-wrap">
-                  <input id="dateDisplay" type="text" placeholder="Select Date" readonly aria-label="Open Date Picker" />
-                  <input id="date" type="hidden" />
-                </span>
-              </label>
-              <label>
-                Studio
-                <input id="studio" type="text" placeholder="Studio" />
-              </label>
-              <label>
-                Location
-                <input id="location" type="text" placeholder="Location" />
-              </label>
-              <label class="split-range">
-                <span class="split-inputs">
-                  <span>
-                    <span class="sub-label">Model</span>
-                    <select id="modelSlot">
-                      <option value="">Select Model</option>
-                      <option>Model 1</option>
-                      <option>Model 2</option>
-                      <option>Model 3</option>
-                      <option>Model 4</option>
-                      <option>Model 5</option>
-                      <option>Model 6</option>
-                      <option>Model 7</option>
-                      <option>Model 8</option>
-                    </select>
-                  </span>
-                  <span>
-                    <span class="sub-label">Model Name</span>
-                    <input id="modelName" type="text" placeholder="Select Model First" disabled />
-                  </span>
-                </span>
-              </label>
-              <label class="split-range">
-                <span class="split-inputs set-type-inputs">
-                  <span>
-                    <span class="sub-label">Set No.</span>
-                    <select id="setNo">
-                      <option value="">Shoot Set</option>
-                      <option>Shoot Set 1</option>
-                      <option>Shoot Set 2</option>
-                      <option>Shoot Set 3</option>
-                      <option>Shoot Set 4</option>
-                      <option>Shoot Set 5</option>
-                      <option>Shoot Set 6</option>
-                      <option>Shoot Set 7</option>
-                      <option>Shoot Set 8</option>
-                    </select>
-                  </span>
-                  <span>
-                    <span class="sub-label">Shoot Type</span>
-                    <select id="shootType">
-                      <option>Stills</option>
-                      <option>Video</option>
-                    </select>
-                  </span>
-                </span>
-              </label>
-              <label>
-                Styles
-                <input id="styleName" type="text" placeholder="Select A Set First" disabled />
-              </label>
-              <label class="split-range grouped-range">
-                <span class="split-inputs">
-                  <span>
-                    <span class="sub-label">Total Images</span>
-                    <input id="imageCount" type="number" min="0" step="1" placeholder="0" />
-                  </span>
-                  <span>
-                    <span class="sub-label">Total Videos</span>
-                    <input id="videoCount" type="number" min="0" step="1" placeholder="0" />
-                  </span>
-                </span>
-              </label>
-              <label class="time-range split-range">
-                <span class="time-inputs split-inputs">
-                  <span>
-                    <span class="sub-label">Start Time</span>
-                    <input id="startTime" type="text" inputmode="numeric" autocomplete="off" placeholder="HH:MM" aria-label="Start Time" />
-                  </span>
-                  <span>
-                    <span class="sub-label">End Time</span>
-                    <input id="endTime" type="text" inputmode="numeric" autocomplete="off" placeholder="HH:MM" aria-label="End Time" />
-                  </span>
-                </span>
-              </label>
-              <label class="split-range grouped-range">
-                <span class="split-inputs">
-                  <span>
-                    <span class="sub-label control-gap-label">Model Release</span>
-                    <select id="modelRelease">
-                      <option value="No" selected>No</option>
-                      <option value="Yes">Yes</option>
-                    </select>
-                  </span>
-                  <span>
-                    <span class="sub-label control-gap-label">ID Photo</span>
-                    <select id="idPhoto">
-                      <option value="No" selected>No</option>
-                      <option value="Yes">Yes</option>
-                    </select>
-                  </span>
-                </span>
-              </label>
-            </div>
-          </section>
-
-          <section class="form-section equipment-notes-section">
-            <div class="equipment-notes-grid">
-              <div class="equipment-setup-panel">
-                <h2>Equipment</h2>
-                <div class="setup-grid">
-                  <label class="split-range">
-                    <span class="split-inputs">
-                      <span>
-                        <span class="sub-label">Camera / Video Camera</span>
-                        <select id="cameraSlot">
-                          <option value="">Select Camera</option>
-                          <option>Camera 1</option>
-                          <option>Camera 2</option>
-                          <option>Camera 3</option>
-                          <option>Camera 4</option>
-                          <option>Camera 5</option>
-                          <option>Camera 6</option>
-                        </select>
-                      </span>
-                      <span>
-                        <span class="sub-label">Camera Name</span>
-                        <input id="cameraName" type="text" placeholder="Select Camera" disabled />
-                      </span>
-                    </span>
-                  </label>
-                  <label class="split-range">
-                    <span class="split-inputs">
-                      <span>
-                        <span class="sub-label">Lighting Setup</span>
-                        <select id="lightingSlot">
-                          <option value="">Select Lighting</option>
-                          <option>Lighting 1</option>
-                          <option>Lighting 2</option>
-                          <option>Lighting 3</option>
-                          <option>Lighting 4</option>
-                          <option>Lighting 5</option>
-                          <option>Lighting 6</option>
-                        </select>
-                      </span>
-                      <span>
-                        <span class="sub-label">Lighting Name</span>
-                        <input id="lightingName" type="text" placeholder="Select Lighting" disabled />
-                      </span>
-                    </span>
-                  </label>
-                </div>
-                <div class="setup-divider" aria-hidden="true"></div>
-                <div class="setup-grid status-grid">
-                  <label>
-                    <span class="control-gap-label">Shoot Status</span>
-                    <select id="shootStatus">
-                      <option>Unedited</option>
-                      <option>Edited</option>
-                    </select>
-                  </label>
-                  <label>
-                    <span class="control-gap-label">Client Delivery Status</span>
-                    <select id="clientDeliveryStatus">
-                      <option>Not Delivered</option>
-                      <option>Delivered</option>
-                    </select>
-                  </label>
-                  <label>
-                    <span class="control-gap-label">Content Share</span>
-                    <select id="contentShare">
-                      <option>No</option>
-                      <option>Yes</option>
-                    </select>
-                  </label>
-                  <label>
-                    Paid
-                    <span class="paid-split-inputs">
-                      <select id="paidStatus">
-                        <option>No</option>
-                        <option>Yes</option>
-                      </select>
-                      <span class="paid-amount-wrap">
-                        <span class="paid-pound">£</span>
-                        <input id="paidAmount" type="text" inputmode="decimal" pattern="[0-9]*[.]?[0-9]*" value="No Payment" readonly />
-                      </span>
-                    </span>
-                  </label>
-                </div>
-              </div>
-              <div class="shoot-notes-panel">
-                <h2>Shoot Notes</h2>
-                <textarea id="shootNotes" maxlength="500" placeholder="Add Notes About This Shoot..."></textarea>
-                <div class="notes-count"><span id="shootNotesCount">0</span> / 500</div>
-              </div>
-            </div>
-          </section>
-
-          <section class="form-section image-folder-section">
-            <div class="section-title-row">
-              <h2>Shoot Images</h2>
-              <button id="clearImagesBtn" class="small-action" type="button">Clear Images</button>
-            </div>
-            <div class="photo-grid">
-              <label class="photo-slot">
-                <input id="photoOne" type="file" accept="image/*" />
-                <span class="photo-preview" data-photo-preview="0">Image 1</span>
-              </label>
-              <label class="photo-slot">
-                <input id="photoTwo" type="file" accept="image/*" />
-                <span class="photo-preview" data-photo-preview="1">Image 2</span>
-              </label>
-              <label class="photo-slot">
-                <input id="photoThree" type="file" accept="image/*" />
-                <span class="photo-preview" data-photo-preview="2">Image 3</span>
-              </label>
-              <label class="photo-slot">
-                <input id="photoFour" type="file" accept="image/*" />
-                <span class="photo-preview" data-photo-preview="3">Image 4</span>
-              </label>
-            </div>
-          </section>
-
-          <div class="button-row">
-            <button type="submit" class="primary">Save Entry</button>
-            <button type="button" id="clearFormBtn" class="secondary">Clear Form</button>
-          </div>
+          <input id="recordId" type="hidden">
+          <div class="section-heading"><div><span id="categoryKicker" class="kicker"></span><h1 id="formHeading"></h1></div><button id="formGuideBtn" type="button">Field Guide</button></div>
+          <section class="card"><h2>Shoot Details</h2><div id="detailsGrid" class="form-grid"></div></section>
+          <section class="card"><h2>Equipment &amp; Progress</h2><div id="equipmentGrid" class="form-grid"></div></section>
+          <section class="card notes-card"><h2 id="notesHeading"></h2><textarea id="notes" maxlength="1000"></textarea><small><span id="notesCount">0</span> / 1000</small></section>
+          <section class="card"><div class="section-heading compact"><h2 id="imagesHeading"></h2><button id="clearImagesBtn" type="button">Clear Images</button></div><div id="photoGrid" class="photo-grid"></div></section>
+          <div class="form-actions"><button class="primary" type="submit">Save Entry</button><button id="clearFormBtn" type="button">Clear Form</button></div>
         </form>
       </section>
 
-      <section id="databasePanel" class="panel view">
-        <div class="section-head database-panel-head">
-          <h2>Load / Save</h2>
-          <p>Load and save the shoot database here. Selected images are saved inside the JSON backup.</p>
-          <div class="database-actions">
-            <button id="importBtn" class="secondary" type="button">Load Database</button>
-            <button id="exportBtn" class="secondary" type="button">Save Database</button>
-            <input id="importFile" class="browser-import-input" type="file" accept="application/json,.json" />
-          </div>
-        </div>
-
-        <div class="form-section image-folder-section">
-          <div class="image-folder-head">
-            <div>
-              <h2>Legacy Image Folder</h2>
-              <p>Optional compatibility for older backups that used folder image paths.</p>
-            </div>
-            <div class="image-folder-actions">
-              <button id="pickImageRootBtn" class="secondary" type="button">Load Legacy Folder</button>
-              <input id="imageDirectoryInput" type="file" accept="image/*" webkitdirectory multiple />
-            </div>
-          </div>
-          <div id="imageFolderStatus" class="image-folder-status" aria-live="polite">No legacy image folder selected.</div>
-        </div>
-        <div class="clear-data-row">
-          <button id="clearAllDataBtn" class="clear-data-btn" type="button">Clear All Data</button>
-        </div>
+      <section id="directoryView" class="view">
+        <div class="section-heading"><div><h1>Shoot Directory</h1><p id="directoryStatus"></p></div><div class="directory-tools"><input id="search" type="search" placeholder="Search shoots…" aria-label="Search shoots"><select id="categoryFilter" aria-label="Filter by photography type"></select></div></div>
+        <div id="recordList" class="record-list"></div>
       </section>
 
-      <section id="registerPanel" class="panel view">
-        <div class="section-head">
-          <div class="directory-title-row">
-            <h2>Shoot Directory</h2>
-            <span id="directoryStatus" class="directory-status" aria-live="polite"></span>
-          </div>
-          <div class="tools-row">
-            <input id="search" class="search" type="search" placeholder="Search Shoots..." />
-          </div>
-        </div>
-
-        <div id="shootList" class="shoot-register empty">
-          <p>No Photoshoots Saved Yet.</p>
-        </div>
+      <section id="dataView" class="view">
+        <div class="section-heading"><div><h1>Load / Save</h1><p>Back up or restore records and their embedded images.</p></div></div>
+        <section class="card data-card">
+          <button id="importBtn" type="button">Load Database</button><button id="exportBtn" type="button">Save Database</button><input id="importFile" type="file" accept="application/json,.json" hidden>
+          <p>Existing records without a category are safely treated as Model records. Loading can merge with or replace local records.</p>
+        </section>
+        <section class="card danger-card"><h2>Local data</h2><button id="clearAllBtn" class="danger" type="button">Clear All Data</button></section>
       </section>
     </main>
   </div>
 
-  <div class="portrait-lock" aria-live="polite">
-    <div>
-      <strong>Portrait Only</strong>
-      <span>Rotate your phone upright to use Shoot Recorder.</span>
-    </div>
-  </div>
-
-  <template id="shootCardTemplate">
-    <article class="shoot-record">
-      <div class="record-main">
-        <div class="record-title-box">
-          <span>Shoot Title</span>
-          <h3 class="record-title"></h3>
-        </div>
-        <div class="record-field">
-          <span>Client</span>
-          <strong class="record-client"></strong>
-        </div>
-        <div class="record-field">
-          <span>Studio</span>
-          <strong class="record-studio"></strong>
-        </div>
-        <div class="record-field">
-          <span>Location</span>
-          <strong class="record-location"></strong>
-        </div>
-        <div class="record-date-box">
-          <span>Date</span>
-          <p class="record-date"></p>
-        </div>
-        <div class="record-time-box">
-          <div class="record-time-values">
-            <div class="record-time-value">
-              <span>Time</span>
-              <p class="record-start-time"></p>
-            </div>
-            <div class="record-time-value">
-              <span class="end-time-label">End Time</span>
-              <p class="record-end-time"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="record-details">
-        <div class="record-field record-model-box">
-          <span>Model</span>
-          <strong class="record-model"></strong>
-        </div>
-        <div class="record-field record-styles-box">
-          <span>Styles</span>
-          <strong class="record-style"></strong>
-        </div>
-        <div class="record-field record-shoot-type-box">
-          <span>Shoot Type</span>
-          <strong class="record-shoot-type"></strong>
-        </div>
-        <div class="record-field record-stat-box">
-          <span class="mini-field">
-            <span>Total Images</span>
-            <strong class="record-image-count"></strong>
-          </span>
-          <span class="mini-field">
-            <span>Total Videos</span>
-            <strong class="record-video-count"></strong>
-          </span>
-          <span class="mini-field">
-            <span>Total Sets</span>
-            <strong class="record-set-no"></strong>
-          </span>
-        </div>
-      </div>
-
-      <div class="record-lower">
-        <div class="record-info-grid">
-          <div class="record-field">
-            <span>Model Release</span>
-            <strong class="record-model-release"></strong>
-          </div>
-          <div class="record-field">
-            <span>ID Photo</span>
-            <strong class="record-id-photo"></strong>
-          </div>
-          <div class="record-field">
-            <span>Content Share</span>
-            <strong class="record-content-share"></strong>
-          </div>
-          <div class="record-field">
-            <span>Paid</span>
-            <strong class="record-paid-status"></strong>
-          </div>
-          <div class="record-field">
-            <span>Shoot Status</span>
-            <strong class="record-shoot-status"></strong>
-          </div>
-          <div class="record-field">
-            <span>Client Delivery</span>
-            <strong class="record-client-delivery"></strong>
-          </div>
-          <div class="record-field record-equipment-box">
-            <span>Camera</span>
-            <div class="record-cameras equipment-chips"></div>
-          </div>
-          <div class="record-field record-equipment-box">
-            <span>Lighting</span>
-            <div class="record-lighting equipment-chips"></div>
-          </div>
-        </div>
-        <div class="record-photo-panel">
-          <div class="record-photos"></div>
-          <div class="record-actions">
-            <button class="edit-btn secondary tiny">Edit</button>
-            <button class="delete-btn danger tiny">Delete</button>
-          </div>
-        </div>
-      </div>
-    </article>
-  </template>
-
-  <div id="dynamicDropdownMenu" class="dynamic-dropdown-menu" hidden></div>
-
-  <div id="datePickerModal" class="date-picker-modal" hidden>
-    <div class="date-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="datePickerTitle">
-      <h2 id="datePickerTitle">Choose Date</h2>
-      <div class="date-picker-controls">
-        <div class="date-stepper" aria-label="Day">
-          <span>Day</span>
-          <div class="date-stepper-control">
-            <button id="datePickerDayPrev" type="button" aria-label="Previous Day">&lsaquo;</button>
-            <strong id="datePickerDayValue">04</strong>
-            <button id="datePickerDayNext" type="button" aria-label="Next Day">&rsaquo;</button>
-          </div>
-        </div>
-        <div class="date-stepper" aria-label="Month">
-          <span>Month</span>
-          <div class="date-stepper-control">
-            <button id="datePickerMonthPrev" type="button" aria-label="Previous Month">&lsaquo;</button>
-            <strong id="datePickerMonthValue">Jul</strong>
-            <button id="datePickerMonthNext" type="button" aria-label="Next Month">&rsaquo;</button>
-          </div>
-        </div>
-        <div class="date-stepper" aria-label="Year">
-          <span>Year</span>
-          <div class="date-stepper-control">
-            <button id="datePickerYearPrev" type="button" aria-label="Previous Year">&lsaquo;</button>
-            <strong id="datePickerYearValue">2026</strong>
-            <button id="datePickerYearNext" type="button" aria-label="Next Year">&rsaquo;</button>
-          </div>
-        </div>
-      </div>
-      <div class="date-picker-actions">
-        <button id="datePickerCancel" type="button" class="secondary">Cancel</button>
-        <button id="datePickerApply" type="button" class="primary">Set Date</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="imageLightbox" class="image-lightbox" hidden>
-    <button id="imageLightboxClose" class="image-lightbox-close" type="button" aria-label="Close Image">×</button>
-    <img id="imageLightboxImg" alt="" />
-  </div>
-
-  <div id="unsavedEntryModal" class="modal-backdrop" hidden>
-    <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="unsavedEntryTitle">
-      <h2 id="unsavedEntryTitle">Unsaved Entry</h2>
-      <p>You have unsaved entry details. If you continue, this entry will be lost.</p>
-      <div class="confirm-actions">
-        <button id="stayOnEntryBtn" class="secondary" type="button">Stay Here</button>
-        <button id="discardEntryBtn" class="danger" type="button">Discard Entry</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js?v=20260824-dropdown-delete-no-focus"></script>
+  <dialog id="guideDialog"><div class="dialog-head"><h2 id="guideTitle"></h2><button id="closeGuideBtn" type="button" aria-label="Close">×</button></div><div id="guideContent"></div></dialog>
+  <dialog id="imageDialog"><button id="closeImageBtn" type="button" aria-label="Close">×</button><img id="largeImage" alt="Shoot image"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
 </body>
 </html>

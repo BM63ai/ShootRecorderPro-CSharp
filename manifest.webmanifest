@@ -1,11 +1,11 @@
 {
-  "name": "Shoot Recorder Mobile",
-  "short_name": "Shoot Recorder",
-  "description": "Mobile shoot logbook with embedded image backups.",
-  "start_url": "./index.html?v=20260821-ipad-air-desktop-layout",
+  "name": "Shoot Recorder Pro",
+  "short_name": "Shoot Recorder Pro",
+  "description": "Multi-category photography shoot recorder with local image backups.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#111315",
   "theme_color": "#111315",
   "icons": [
