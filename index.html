@@ -34,19 +34,16 @@
       <section id="chooserView" class="view active chooser" aria-labelledby="chooserTitle">
         <div class="chooser-head"><h1 id="chooserTitle">Select Photography Type</h1><p>Choose a subject to open the correct shoot recorder</p></div>
         <div id="categoryCards" class="category-grid" role="radiogroup" aria-label="Photography type"></div>
-        <div class="chooser-actions">
-          <label class="remember"><input id="rememberCategory" type="checkbox"> Remember My Selection</label>
-          <button id="continueBtn" class="primary" type="button" disabled>Continue</button>
-        </div>
       </section>
 
       <section id="formView" class="view">
         <form id="shootForm">
           <input id="recordId" type="hidden">
-          <div class="section-heading"><div><span id="categoryKicker" class="kicker"></span><h1 id="formHeading"></h1></div><button id="formGuideBtn" type="button">Field Guide</button></div>
-          <section class="card"><h2>Shoot Details</h2><div id="detailsGrid" class="form-grid"></div></section>
-          <section class="card"><h2>Equipment &amp; Progress</h2><div id="equipmentGrid" class="form-grid"></div></section>
-          <section class="card notes-card"><h2 id="notesHeading"></h2><textarea id="notes" maxlength="1000"></textarea><small><span id="notesCount">0</span> / 1000</small></section>
+          <section class="card details-card"><div class="card-title-row"><h2>Shoot Details</h2><span id="categoryKicker" class="kicker"></span></div><div id="detailsGrid" class="form-grid details-grid"></div></section>
+          <div class="recorder-middle">
+            <section class="card equipment-card"><h2>Equipment</h2><div id="equipmentGrid" class="form-grid equipment-grid"></div></section>
+            <section class="card notes-card"><h2 id="notesHeading"></h2><textarea id="notes" maxlength="1000"></textarea><small><span id="notesCount">0</span> / 1000</small></section>
+          </div>
           <section class="card"><div class="section-heading compact"><h2 id="imagesHeading"></h2><button id="clearImagesBtn" type="button">Clear Images</button></div><div id="photoGrid" class="photo-grid"></div></section>
           <div class="form-actions"><button class="primary" type="submit">Save Entry</button><button id="clearFormBtn" type="button">Clear Form</button></div>
         </form>

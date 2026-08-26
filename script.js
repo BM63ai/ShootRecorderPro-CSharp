@@ -4,7 +4,6 @@ const DB_NAME = "shoot_recorder_db";
 const DB_VERSION = 3;
 const STORE = "shoots";
 const LEGACY_KEY = "photoshoot_recorder_v1";
-const REMEMBER_KEY = "shoot_recorder_pro_category";
 const DATA_VERSION = 3;
 const COMMON = {
   yesNo: ["Yes", "No"],
@@ -22,8 +21,8 @@ const backup = f("backupStatus", "Backup Status", "select", COMMON.backup, "", f
 const CATEGORIES = {
   model: {
     name: "Model", icon: "M", description: "Studio, location and portfolio shoots", notes: "Shoot Notes", images: "Shoot Images",
-    details: [f("title", "Shoot Title", "text", [], "Recognisable name for the shoot", true), f("client", "Client", "text", [], "Client, company or brand"), f("date", "Date", "date"), f("studio", "Studio"), f("location", "Location"), f("modelNo", "Model No."), f("modelName", "Model Name"), f("setNo", "Set No."), f("styles", "Styles"), ...commonCounts, f("release", "Release", "select", COMMON.yesNo, "", false, "No"), f("idPhoto", "ID Photo", "select", COMMON.yesNo, "", false, "No")],
-    equipment: [...paid, f("cameraType", "Camera / Video Camera"), f("cameraName", "Camera Name"), f("lightingSetup", "Lighting Setup"), f("lightingName", "Lighting Name"), f("editStatus", "Shoot Status", "select", COMMON.edit, "", false, "Unedited"), f("deliveryStatus", "Client Delivery Status", "select", COMMON.delivery, "", false, "Not Delivered"), f("contentShare", "Content Share", "select", COMMON.yesNo, "", false, "No")]
+    details: [f("title", "Shoot Title", "text", [], "E.g. Studio Portrait Session", true), f("client", "Client", "text", [], "Client Name Or Brand"), f("date", "Date", "date"), f("studio", "Studio"), f("location", "Location"), f("modelNo", "Model No."), f("modelName", "Model Name"), f("setNo", "Set No."), f("styles", "Styles"), ...commonCounts, ...paid],
+    equipment: [f("cameraType", "Camera / Video Camera"), f("cameraName", "Camera Name"), f("lightingSetup", "Lighting Setup"), f("lightingName", "Lighting Name"), f("editStatus", "Shoot Status", "select", COMMON.edit, "", false, "Unedited"), f("deliveryStatus", "Client Delivery Status", "select", COMMON.delivery, "", false, "Not Delivered"), f("contentShare", "Content Share", "select", COMMON.yesNo, "", false, "No"), f("release", "Release", "select", COMMON.yesNo, "", false, "No"), f("idPhoto", "ID Photo", "select", COMMON.yesNo, "", false, "No")]
   },
   wedding: {
     name: "Wedding", icon: "W", description: "Ceremonies, receptions and couples", notes: "Wedding Notes", images: "Wedding Images",
@@ -125,7 +124,7 @@ function makeField(field) {
 }
 function renderForm(category, values = {}) {
   currentCategory = category; const schema = CATEGORIES[category];
-  $("categoryKicker").textContent = schema.name; $("formHeading").textContent = `${schema.name} Shoot Recorder`; $("notesHeading").textContent = schema.notes; $("imagesHeading").textContent = schema.images;
+  $("categoryKicker").textContent = schema.name; $("notesHeading").textContent = schema.notes; $("imagesHeading").textContent = schema.images;
   $("detailsGrid").replaceChildren(...schema.details.map(makeField)); $("equipmentGrid").replaceChildren(...schema.equipment.map(makeField));
   [...schema.details, ...schema.equipment].forEach(field => { const input = $(`field-${field.id}`); if (values[field.id] !== undefined) input.value = values[field.id]; });
   $("notes").value = values.__notes || ""; updateNotesCount(); renderPhotos();
@@ -134,10 +133,9 @@ function renderChooser() {
   $("categoryCards").replaceChildren(...Object.entries(CATEGORIES).map(([id, item]) => {
     const button = document.createElement("button"); button.type = "button"; button.className = "category-card"; button.dataset.category = id; button.setAttribute("role", "radio"); button.setAttribute("aria-checked", "false");
     button.innerHTML = `<span class="category-icon" aria-hidden="true">${item.icon}</span><strong>${item.name}</strong><small>${item.description}</small>`;
-    button.addEventListener("click", () => selectCategory(id)); return button;
+    button.addEventListener("click", () => openCategory(id)); return button;
   }));
 }
-function selectCategory(id) { selectedCategory = id; document.querySelectorAll(".category-card").forEach(card => { const on = card.dataset.category === id; card.classList.toggle("selected", on); card.setAttribute("aria-checked", String(on)); }); $("continueBtn").disabled = false; }
 function openCategory(id, fresh = true) { currentCategory = id; if (fresh) { $("recordId").value = ""; photos = [null, null, null, null]; } renderForm(id); showView("formView"); }
 function clearForm(keepCategory = true) { $("recordId").value = ""; photos = [null, null, null, null]; renderForm(keepCategory ? currentCategory : "model"); }
 function updateNotesCount() { $("notesCount").textContent = $("notes").value.length; }
@@ -180,7 +178,6 @@ async function importText(text) { const parsed = JSON.parse(text); const incomin
 async function migrateLegacy() { const raw = localStorage.getItem(LEGACY_KEY); if (!raw) return; try { const parsed = JSON.parse(raw); const records = Array.isArray(parsed) ? parsed : parsed.shoots; if (Array.isArray(records) && !(await getAll()).length) for (const item of records) await putOne(normaliseRecord(item)); localStorage.removeItem(LEGACY_KEY); } catch (error) { console.warn("Legacy data was preserved because migration could not complete.", error); } }
 
 function bind() {
-  $("continueBtn").addEventListener("click", () => { if (!selectedCategory) return; if ($("rememberCategory").checked) localStorage.setItem(REMEMBER_KEY, selectedCategory); else localStorage.removeItem(REMEMBER_KEY); openCategory(selectedCategory); });
   $("homeBtn").addEventListener("click", () => showView("chooserView")); $("typeBtn").addEventListener("click", () => showView("chooserView"));
   $("newBtn").addEventListener("click", () => clearForm()); $("clearFormTopBtn").addEventListener("click", () => clearForm()); $("clearFormBtn").addEventListener("click", () => clearForm());
   $("clearImagesTopBtn").addEventListener("click", () => { photos = [null,null,null,null]; renderPhotos(); }); $("clearImagesBtn").addEventListener("click", () => { photos = [null,null,null,null]; renderPhotos(); });
@@ -189,7 +186,7 @@ function bind() {
   $("search").addEventListener("input", renderDirectory); $("categoryFilter").addEventListener("change", renderDirectory); $("exportBtn").addEventListener("click", exportData); $("importBtn").addEventListener("click", () => $("importFile").click());
   $("importFile").addEventListener("change", async event => { try { await importText(await event.target.files[0].text()); } catch (error) { alert(error.message); } event.target.value = ""; });
   $("clearAllBtn").addEventListener("click", async () => { if (!confirm("Permanently delete all locally stored shoot records?")) return; for (const item of await getAll()) await removeOne(item.id); toast("All local data cleared"); });
-  [$("guideBtn"), $("formGuideBtn")].forEach(button => button.addEventListener("click", showGuide)); $("closeGuideBtn").addEventListener("click", () => $("guideDialog").close()); $("closeImageBtn").addEventListener("click", () => $("imageDialog").close());
+  $("guideBtn").addEventListener("click", showGuide); $("closeGuideBtn").addEventListener("click", () => $("guideDialog").close()); $("closeImageBtn").addEventListener("click", () => $("imageDialog").close());
 }
-async function init() { renderChooser(); $("categoryFilter").append(new Option("All photography types", ""), ...Object.entries(CATEGORIES).map(([id, item]) => new Option(item.name, id))); bind(); await openDb(); await migrateLegacy(); const remembered = localStorage.getItem(REMEMBER_KEY); if (CATEGORIES[remembered]) { selectedCategory = remembered; $("rememberCategory").checked = true; openCategory(remembered); } }
+async function init() { renderChooser(); $("categoryFilter").append(new Option("All photography types", ""), ...Object.entries(CATEGORIES).map(([id, item]) => new Option(item.name, id))); bind(); await openDb(); await migrateLegacy(); }
 init().catch(error => { console.error(error); alert("Shoot Recorder Pro could not open its local database."); });
