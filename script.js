@@ -115,7 +115,7 @@ function normaliseRecord(record = {}) {
 function showView(id) { views.forEach(v => $(v).classList.toggle("active", v === id)); $("appNav").hidden = id === "chooserView"; window.scrollTo(0, 0); }
 function toast(message) { const el = $("toast"); el.textContent = message; el.classList.add("show"); clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove("show"), 2600); }
 function makeField(field) {
-  const label = document.createElement("label"); label.htmlFor = `field-${field.id}`; label.append(document.createTextNode(field.label));
+  const label = document.createElement("label"); label.htmlFor = `field-${field.id}`; label.dataset.field = field.id; label.append(document.createTextNode(field.label));
   let input;
   if (field.type === "select") {
     input = document.createElement("select"); input.append(new Option(`Select ${field.label}`, "")); field.options.forEach(option => input.append(new Option(option, option)));
@@ -124,6 +124,7 @@ function makeField(field) {
 }
 function renderForm(category, values = {}) {
   currentCategory = category; const schema = CATEGORIES[category];
+  $("shootForm").dataset.category = category;
   $("categoryKicker").textContent = schema.name; $("notesHeading").textContent = schema.notes; $("imagesHeading").textContent = schema.images;
   $("detailsGrid").replaceChildren(...schema.details.map(makeField)); $("equipmentGrid").replaceChildren(...schema.equipment.map(makeField));
   [...schema.details, ...schema.equipment].forEach(field => { const input = $(`field-${field.id}`); if (values[field.id] !== undefined) input.value = values[field.id]; });

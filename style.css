@@ -27,3 +27,60 @@
 @media(max-width:1050px){.details-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.details-grid>label,.details-grid>label:nth-child(-n+5){grid-column:span 2}.equipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.recorder-middle{grid-template-columns:1fr}}
 @media(max-width:760px){.details-grid,.equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.details-grid>label,.details-grid>label:nth-child(-n+5){grid-column:span 1}.recorder-middle{grid-template-columns:1fr}#formView .photo-slot,#formView .photo-preview{min-height:180px}#formView .photo-preview img{height:180px}}
 @media(max-width:430px){.details-grid,.equipment-grid{grid-template-columns:1fr}#formView .photo-grid{grid-template-columns:1fr}#formView .photo-slot,#formView .photo-preview{min-height:210px}}
+
+/* Field-aware alignment and iPad landscape repair */
+#shootForm label{min-width:0;align-content:end}
+#shootForm label>input,#shootForm label>select{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden}
+.details-grid,.equipment-grid{grid-auto-flow:row;align-items:end}
+
+@media(min-width:1060px){
+  #shootForm[data-category="model"] .equipment-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  #shootForm[data-category="model"] .equipment-grid>label:nth-child(-n+4){grid-column:span 3}
+  #shootForm[data-category="model"] .equipment-grid>label:nth-child(5){grid-column:span 3}
+  #shootForm[data-category="model"] .equipment-grid>label:nth-child(6){grid-column:span 3}
+  #shootForm[data-category="model"] .equipment-grid>label:nth-child(7){grid-column:span 2}
+  #shootForm[data-category="model"] .equipment-grid>label:nth-child(8),
+  #shootForm[data-category="model"] .equipment-grid>label:nth-child(9){grid-column:span 2}
+}
+
+@media(orientation:landscape) and (min-width:1060px) and (max-width:1400px){
+  html,body{overflow-x:hidden}
+  .app-shell{width:100%;max-width:none;padding:8px 10px}
+  .topbar{position:relative;display:grid;grid-template-columns:minmax(245px,auto) minmax(0,1fr);gap:10px;padding:8px 10px}
+  .topbar .brand{min-width:0;margin:0;font-size:1rem}
+  .topbar .brand img{width:32px;height:32px}
+  .topbar nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;min-width:0}
+  .topbar nav button{width:100%;min-width:0;min-height:34px;padding:6px 5px;font-size:.72rem;line-height:1;overflow:hidden;text-overflow:ellipsis}
+  #guideBtn,#typeBtn{display:none}
+  #formView{padding-top:10px}
+  #shootForm{gap:8px}
+  .card{padding:11px 12px}
+  .card h2,.card-title-row h2{margin-bottom:9px;font-size:1rem}
+  .details-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+  .details-grid>label,.details-grid>label:nth-child(-n+5){grid-column:span 1}
+  .details-grid>label:nth-child(-n+5){grid-column:span 2}
+  label{gap:4px;font-size:.68rem;line-height:1.12}
+  input,select{min-height:38px;height:38px;padding:6px 8px;font-size:.73rem}
+  input[type="time"]{appearance:none;-webkit-appearance:none}
+  .recorder-middle{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .equipment-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+  .equipment-grid>label{grid-column:span 3}
+  .notes-card{grid-template-rows:auto minmax(142px,1fr) auto}
+  .notes-card textarea{height:100%;min-height:142px}
+  #formView .photo-grid{gap:8px;min-height:230px}
+  #formView .photo-slot,#formView .photo-preview{min-height:230px;height:230px}
+  #formView .photo-preview img{height:230px}
+  #clearImagesBtn{min-height:32px;padding:5px 10px;font-size:.7rem}
+}
+
+@media(orientation:portrait) and (min-width:700px) and (max-width:1100px){
+  .topbar nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #guideBtn,#typeBtn{display:none}
+  .details-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .details-grid>label,.details-grid>label:nth-child(-n+5){grid-column:span 1}
+  .details-grid>label:first-child{grid-column:span 2}
+  .equipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .recorder-middle{grid-template-columns:1fr}
+  #formView .photo-slot,#formView .photo-preview{min-height:260px}
+  #formView .photo-preview img{height:260px}
+}
