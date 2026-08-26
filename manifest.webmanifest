@@ -1,0 +1,19 @@
+{
+  "name": "Shoot Recorder Mobile",
+  "short_name": "Shoot Recorder",
+  "description": "Mobile shoot logbook with embedded image backups.",
+  "start_url": "./index.html?v=20260821-ipad-air-desktop-layout",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111315",
+  "theme_color": "#111315",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
