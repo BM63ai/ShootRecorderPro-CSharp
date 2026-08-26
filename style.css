@@ -31,6 +31,8 @@
 /* Field-aware alignment and iPad landscape repair */
 #shootForm label{min-width:0;align-content:end}
 #shootForm label>input,#shootForm label>select{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden}
+#shootForm label[data-field="date"]{min-width:0;overflow:hidden}
+#shootForm input[type="date"]{display:block;box-sizing:border-box;inline-size:100%;width:100%;max-width:100%;min-width:0;min-inline-size:0;height:42px;min-height:42px;line-height:1.1;-webkit-appearance:none;appearance:none}
 .details-grid,.equipment-grid{grid-auto-flow:row;align-items:end}
 
 @media(min-width:1060px){
@@ -61,6 +63,7 @@
   .details-grid>label:nth-child(-n+5){grid-column:span 2}
   label{gap:4px;font-size:.68rem;line-height:1.12}
   input,select{min-height:38px;height:38px;padding:6px 8px;font-size:.73rem}
+  #shootForm input[type="date"]{height:38px;min-height:38px;padding:6px 8px}
   input[type="time"]{appearance:none;-webkit-appearance:none}
   .recorder-middle{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
   .equipment-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}

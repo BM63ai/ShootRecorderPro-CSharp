@@ -181,7 +181,7 @@ async function migrateLegacy() { const raw = localStorage.getItem(LEGACY_KEY); i
 function bind() {
   $("homeBtn").addEventListener("click", () => showView("chooserView")); $("typeBtn").addEventListener("click", () => showView("chooserView"));
   $("newBtn").addEventListener("click", () => clearForm()); $("clearFormTopBtn").addEventListener("click", () => clearForm()); $("clearFormBtn").addEventListener("click", () => clearForm());
-  $("clearImagesTopBtn").addEventListener("click", () => { photos = [null,null,null,null]; renderPhotos(); }); $("clearImagesBtn").addEventListener("click", () => { photos = [null,null,null,null]; renderPhotos(); });
+  $("clearImagesTopBtn").addEventListener("click", () => { photos = [null,null,null,null]; renderPhotos(); });
   $("saveTopBtn").addEventListener("click", () => $("shootForm").requestSubmit()); $("shootForm").addEventListener("submit", saveCurrent); $("notes").addEventListener("input", updateNotesCount);
   $("directoryBtn").addEventListener("click", async () => { showView("directoryView"); await renderDirectory(); }); $("dataBtn").addEventListener("click", () => showView("dataView"));
   $("search").addEventListener("input", renderDirectory); $("categoryFilter").addEventListener("change", renderDirectory); $("exportBtn").addEventListener("click", exportData); $("importBtn").addEventListener("click", () => $("importFile").click());
