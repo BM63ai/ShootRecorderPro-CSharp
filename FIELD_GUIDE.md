@@ -64,7 +64,7 @@ Common dropdowns used below:
 | Camera; Lens; Tripod / Support | Text |
 | Filters | Dropdown: None, Polariser, ND, Graduated ND, Multiple |
 | Edit Status; Backup Status | Common dropdowns |
-| Golden Hour; GPS Saved | Yes/No dropdown |
+| Golden Hour | Yes/No dropdown |
 | Permit | Dropdown: Not Required, Approved, Pending, N/A |
 | Shoot Notes; Shoot Images | Notes text; up to four images |
 
@@ -84,7 +84,7 @@ Common dropdowns used below:
 | Camera; Lens; ISO Range | Text |
 | Support | Dropdown: Handheld, Tripod, Monopod, Gimbal |
 | Edit Status; Backup Status | Common dropdowns |
-| Low Light; Flash Used; GPS Saved | Yes/No dropdown |
+| Low Light; Flash Used | Yes/No dropdown |
 | Shoot Notes; Shoot Images | Notes text; up to four images |
 
 ## Wildlife (`wildlife`)
@@ -104,7 +104,7 @@ Common dropdowns used below:
 | Support | Dropdown: Handheld, Tripod, Monopod, Beanbag, Gimbal Head |
 | Hide / Camouflage | Dropdown: None, Permanent Hide, Portable Hide, Camouflage Clothing, Vehicle |
 | Edit Status; Backup Status | Common dropdowns |
-| Behaviour Logged; GPS Saved | Yes/No dropdown |
+| Behaviour Logged | Yes/No dropdown |
 | Permit | Dropdown: Not Required, Approved, Pending, N/A |
 | Field Notes; Shoot Images | Notes text; up to four images |
 

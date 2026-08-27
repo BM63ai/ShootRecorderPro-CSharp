@@ -76,6 +76,40 @@
   #clearImagesBtn{min-height:32px;padding:5px 10px;font-size:.7rem}
 }
 
+/* Fixed iPad landscape canvas: stable bands, uniform controls and square images. */
+@media(orientation:landscape) and (min-width:900px) and (max-width:1400px){
+  html,body{width:100%;height:100dvh;min-height:0;overflow:hidden}
+  .app-shell{display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;max-width:none;height:100dvh;min-height:0;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px);gap:8px;overflow:hidden}
+  .topbar{position:relative;display:grid;grid-template-columns:minmax(245px,auto) minmax(0,1fr);gap:10px;padding:7px 10px}
+  .topbar .brand{min-width:0;margin:0;font-size:1rem}
+  .topbar .brand img{width:30px;height:30px}
+  .topbar nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;min-width:0;gap:6px}
+  .topbar nav button{width:100%;min-width:0;min-height:32px;height:32px;padding:5px;font-size:.7rem;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #guideBtn,#typeBtn{display:none}
+  main,#formView.view.active{height:100%;min-height:0;overflow:hidden}
+  #formView{padding:0}
+  #shootForm{display:grid;grid-template-rows:clamp(148px,20vh,160px) clamp(216px,29vh,238px) minmax(0,1fr);height:100%;min-height:0;gap:8px;overflow:hidden}
+  #shootForm>.card,#shootForm .card{min-height:0;margin:0;padding:9px 12px;overflow:hidden}
+  .details-card,.recorder-middle,.images-card{height:100%;min-height:0}
+  .recorder-middle{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .equipment-card,.notes-card{height:100%;min-height:0}
+  .details-card h2,.equipment-card h2{margin-bottom:6px;font-size:.82rem;line-height:1}
+  .card-title-row h2{margin-bottom:6px}
+  #shootForm label{gap:3px;font-size:.65rem;line-height:1.05}
+  #shootForm input:not([type="file"]),#shootForm select{box-sizing:border-box;width:100%;min-width:0;height:34px;min-height:34px;max-height:34px;padding:5px 7px;font-size:.7rem;line-height:1.05}
+  #shootForm input[type="date"]{height:34px;min-height:34px;max-height:34px;padding:5px 7px}
+  .details-grid,.equipment-grid{gap:6px 8px}
+  .notes-card{grid-template-rows:auto minmax(0,1fr) auto}
+  .notes-card h2{margin-bottom:6px;font-size:.9rem;line-height:1}
+  .notes-card textarea{box-sizing:border-box;width:100%;height:100%;min-height:0;padding:7px 9px;font-size:.72rem;resize:none}
+  .notes-card small{font-size:.62rem}
+  .images-card{padding:8px 12px!important}
+  #formView .photo-grid{container-type:size;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:center;justify-items:center;width:100%;height:100%;min-height:0;gap:8px}
+  #formView .photo-slot{display:block;align-self:center;justify-self:center;width:min(100%,100cqh)!important;max-width:100%;height:auto!important;min-height:0!important;max-height:100%;aspect-ratio:1/1}
+  #formView .photo-preview{width:100%;height:100%!important;min-height:0!important;max-height:100%;aspect-ratio:1/1;font-size:.68rem}
+  #formView .photo-preview img{width:100%;height:100%!important;object-fit:contain}
+}
+
 @media(orientation:portrait) and (min-width:700px) and (max-width:1100px){
   .topbar nav{grid-template-columns:repeat(3,minmax(0,1fr))}
   #guideBtn,#typeBtn{display:none}
