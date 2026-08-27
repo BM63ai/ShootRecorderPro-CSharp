@@ -84,7 +84,7 @@ Common dropdowns used below:
 | Camera; Lens; ISO Range | Text |
 | Support | Dropdown: Handheld, Tripod, Monopod, Gimbal |
 | Edit Status; Backup Status | Common dropdowns |
-| Low Light; Flash Used | Yes/No dropdown |
+| Low Light; Flash Used; Long Exposure | Yes/No dropdown |
 | Shoot Notes; Shoot Images | Notes text; up to four images |
 
 ## Wildlife (`wildlife`)
