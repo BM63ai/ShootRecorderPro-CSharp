@@ -125,7 +125,7 @@ function makeField(field) {
 function renderForm(category, values = {}) {
   currentCategory = category; const schema = CATEGORIES[category];
   $("shootForm").dataset.category = category;
-  $("categoryKicker").textContent = schema.name; $("notesHeading").textContent = schema.notes; $("imagesHeading").textContent = schema.images;
+  $("categoryKicker").textContent = schema.name; $("notesHeading").textContent = schema.notes;
   $("detailsGrid").replaceChildren(...schema.details.map(makeField)); $("equipmentGrid").replaceChildren(...schema.equipment.map(makeField));
   [...schema.details, ...schema.equipment].forEach(field => { const input = $(`field-${field.id}`); if (values[field.id] !== undefined) input.value = values[field.id]; });
   $("notes").value = values.__notes || ""; updateNotesCount(); renderPhotos();
