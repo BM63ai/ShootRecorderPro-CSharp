@@ -40,7 +40,7 @@ Common dropdowns used below:
 | Total Images; Total Videos | Number |
 | Start Time; End Time | Time |
 | Paid; Amount | Paid dropdown; currency number |
-| Primary Camera; Backup Camera; Lighting Setup; Audio Recorder | Text |
+| Primary Camera; Backup Camera | Text |
 | Edit Status | Common Edit Status dropdown |
 | Gallery Delivery | Dropdown: Not Delivered, Preview Delivered, Fully Delivered |
 | Preview Shared | Yes/No dropdown |
