@@ -118,7 +118,7 @@ function makeField(field) {
   const label = document.createElement("label"); label.htmlFor = `field-${field.id}`; label.dataset.field = field.id; label.append(document.createTextNode(field.label));
   let input;
   if (field.type === "select") {
-    input = document.createElement("select"); input.append(new Option("—", "")); field.options.forEach(option => input.append(new Option(option, option)));
+    input = document.createElement("select"); input.append(new Option("Select", "")); field.options.forEach(option => input.append(new Option(option, option)));
   } else { input = document.createElement("input"); input.type = field.type; input.placeholder = field.placeholder || "Enter details"; if (field.type === "number") { input.min = "0"; input.step = field.id === "amount" || field.id === "cost" ? "0.01" : "1"; } }
   input.id = `field-${field.id}`; input.name = field.id; input.required = field.required; input.value = field.defaultValue || ""; label.append(input); return label;
 }
