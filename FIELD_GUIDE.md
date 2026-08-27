@@ -141,8 +141,6 @@ Common dropdowns used below:
 | Start Time; End Time | Time |
 | Paid; Edit Status; Delivery Status | Common dropdowns |
 | Camera; Lens; Lighting Setup; Backdrop / Surface | Text |
-| Retouching | Dropdown: Not Required, Required, In Progress, Completed |
-| Cut-outs | Dropdown: No, Required, Completed |
 | Usage Rights | Dropdown: Not Agreed, Web, Print, Advertising, Full Rights, Restricted |
 | Product Notes; Product Images | Notes text; up to four images |
 

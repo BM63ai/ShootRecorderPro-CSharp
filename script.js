@@ -52,7 +52,7 @@ const CATEGORIES = {
   product: {
     name: "Product", icon: "P", description: "Commercial, catalogue and still-life photography", notes: "Product Notes", images: "Product Images",
     details: [f("title", "Shoot Title", "text", [], "Recognisable job name", true), f("client", "Client / Brand"), f("date", "Date", "date"), f("studio", "Studio"), f("product", "Product"), f("jobNo", "Job No."), f("productCode", "Product Code"), f("shootType", "Shoot Type", "select", ["Catalogue", "E-commerce", "Advertising", "Packaging", "Still Life", "Lifestyle", "360-degree"]), f("background", "Background", "select", ["White", "Black", "Grey", "Coloured", "Transparent Required", "Environmental", "Custom"]), ...commonCounts],
-    equipment: [...paid, f("camera", "Camera"), f("lens", "Lens"), f("lightingSetup", "Lighting Setup"), f("backdrop", "Backdrop / Surface"), ...editDelivery, f("retouching", "Retouching", "select", ["Not Required", "Required", "In Progress", "Completed"]), f("cutOuts", "Cut-outs", "select", ["No", "Required", "Completed"]), f("usageRights", "Usage Rights", "select", ["Not Agreed", "Web", "Print", "Advertising", "Full Rights", "Restricted"])]
+    equipment: [...paid, f("camera", "Camera"), f("lens", "Lens"), f("lightingSetup", "Lighting Setup"), f("backdrop", "Backdrop / Surface"), ...editDelivery, f("usageRights", "Usage Rights", "select", ["Not Agreed", "Web", "Print", "Advertising", "Full Rights", "Restricted"])]
   },
   property: {
     name: "Property", icon: "P", description: "Interiors, exteriors and architecture", notes: "Property Notes", images: "Property Images",
