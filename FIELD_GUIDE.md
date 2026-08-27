@@ -122,10 +122,8 @@ Common dropdowns used below:
 | Paid; Edit Status; Delivery Status | Common dropdowns |
 | Camera; Lens | Text |
 | Support | Dropdown: Handheld, Monopod, Tripod, Gimbal |
-| Remote Camera | Dropdown: None, Goal Camera, Trackside Camera, Overhead Camera, Custom |
 | Accreditation | Dropdown: Not Required, Pending, Approved, Refused |
 | Usage Rights | Dropdown: Not Agreed, Editorial, Commercial, Full Rights, Restricted |
-| Result Logged | Yes/No dropdown |
 | Event Notes; Event Images | Notes text; up to four images |
 
 ## Product (`product`)
