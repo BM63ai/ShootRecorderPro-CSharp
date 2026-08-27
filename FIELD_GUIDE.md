@@ -73,12 +73,12 @@ Common dropdowns used below:
 | Visible fields | Type and behaviour |
 |---|---|
 | Shoot Title | Required text |
-| Project; Area; Location; Shoot No. | Text |
+| Project; Area; Location | Text |
 | Date | Date |
 | Shoot Type | Dropdown: Street, Night, Street & Night |
 | Subject | Dropdown: People, Architecture, Transport, Signs, Nightlife, Urban Details, Documentary, Other |
 | Conditions | Dropdown: Daylight, Dusk, Night, Rain, Fog, Busy, Quiet, Mixed |
-| Total Images; Total Videos; Cost | Number |
+| Total Images; Total Videos | Number |
 | Start Time; End Time | Time |
 | Permission | Dropdown: Not Required, Obtained, Restricted, N/A |
 | Camera; Lens; ISO Range | Text |
