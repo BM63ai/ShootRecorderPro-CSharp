@@ -113,6 +113,12 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
   #formView .photo-preview img{width:100%;height:100%!important;object-fit:contain}
 }
 
+/* Property uses nine equal controls in a stable three-by-three grid. */
+@media(min-width:761px){
+  #shootForm[data-category="property"] .equipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #shootForm[data-category="property"] .equipment-grid>label{grid-column:auto!important}
+}
+
 @media(orientation:portrait) and (min-width:700px) and (max-width:1100px){
   .topbar nav{grid-template-columns:repeat(3,minmax(0,1fr))}
   #guideBtn,#typeBtn{display:none}

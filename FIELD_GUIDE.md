@@ -160,10 +160,8 @@ Common dropdowns used below:
 | Start Time; End Time | Time |
 | Paid; Edit Status; Delivery Status | Common dropdowns |
 | Camera; Lens; Lighting | Text |
-| Support | Dropdown: Handheld, Tripod, Gimbal |
 | Floor Plan | Dropdown: Not Required, Required, Supplied, Completed |
 | Drone Used | Dropdown: No, Planned, Completed |
-| Permission | Dropdown: Not Required, Confirmed, Pending |
 | Property Notes; Property Images | Notes text; up to four images |
 
 ## Compatibility and category behaviour

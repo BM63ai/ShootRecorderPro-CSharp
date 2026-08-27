@@ -57,7 +57,7 @@ const CATEGORIES = {
   property: {
     name: "Property", icon: "P", description: "Interiors, exteriors and architecture", notes: "Property Notes", images: "Property Images",
     details: [f("title", "Shoot Title", "text", [], "Recognisable job name", true), f("client", "Client / Agent"), f("date", "Date", "date"), f("propertyType", "Property Type", "select", ["House", "Flat", "Commercial", "Retail", "Office", "Industrial", "Land", "Other"]), f("address", "Address"), f("jobNo", "Job No."), f("contact", "Contact"), f("shootPackage", "Shoot Package", "select", ["Photography Only", "Photography & Video", "Full Property Package", "Custom"]), f("occupancy", "Occupancy", "select", ["Vacant", "Owner Occupied", "Tenant Occupied", "Staged"]), ...commonCounts],
-    equipment: [...paid, f("camera", "Camera"), f("lens", "Lens"), f("support", "Support", "select", ["Handheld", "Tripod", "Gimbal"]), f("lighting", "Lighting"), ...editDelivery, f("floorPlan", "Floor Plan", "select", ["Not Required", "Required", "Supplied", "Completed"]), f("droneUsed", "Drone Used", "select", ["No", "Planned", "Completed"]), f("permission", "Permission", "select", ["Not Required", "Confirmed", "Pending"])]
+    equipment: [...paid, f("camera", "Camera"), f("lens", "Lens"), f("lighting", "Lighting"), ...editDelivery, f("floorPlan", "Floor Plan", "select", ["Not Required", "Required", "Supplied", "Completed"]), f("droneUsed", "Drone Used", "select", ["No", "Planned", "Completed"])]
   }
 };
 
