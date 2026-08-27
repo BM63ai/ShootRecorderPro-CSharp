@@ -119,15 +119,17 @@ function makeField(field) {
   let input;
   if (field.type === "select") {
     input = document.createElement("select"); input.append(new Option("Select", "")); field.options.forEach(option => input.append(new Option(option, option)));
+    input.classList.add("placeholder-selected");
+    input.addEventListener("change", () => input.classList.toggle("placeholder-selected", !input.value));
   } else { input = document.createElement("input"); input.type = field.type; input.placeholder = field.placeholder || "Enter details"; if (field.type === "number") { input.min = "0"; input.step = field.id === "amount" || field.id === "cost" ? "0.01" : "1"; } }
-  input.id = `field-${field.id}`; input.name = field.id; input.required = field.required; input.value = field.defaultValue || ""; label.append(input); return label;
+  input.id = `field-${field.id}`; input.name = field.id; input.required = field.required; input.value = field.type === "select" ? "" : (field.defaultValue || ""); label.append(input); return label;
 }
 function renderForm(category, values = {}) {
   currentCategory = category; const schema = CATEGORIES[category];
   $("shootForm").dataset.category = category;
   $("categoryKicker").textContent = schema.name; $("notesHeading").textContent = schema.notes;
   $("detailsGrid").replaceChildren(...schema.details.map(makeField)); $("equipmentGrid").replaceChildren(...schema.equipment.map(makeField));
-  [...schema.details, ...schema.equipment].forEach(field => { const input = $(`field-${field.id}`); if (values[field.id] !== undefined) input.value = values[field.id]; });
+  [...schema.details, ...schema.equipment].forEach(field => { const input = $(`field-${field.id}`); if (values[field.id] !== undefined) input.value = values[field.id]; if (field.type === "select") input.classList.toggle("placeholder-selected", !input.value); });
   $("notes").value = values.__notes || ""; updateNotesCount(); renderPhotos();
 }
 function renderChooser() {
