@@ -92,14 +92,14 @@ Common dropdowns used below:
 | Visible fields | Type and behaviour |
 |---|---|
 | Shoot Title | Required text |
-| Project; Location; Session No.; Species | Text. Location data remains local and is only included in user-created backups. |
+| Project; Location; Species | Text. Location data remains local and is only included in user-created backups. |
 | Date | Date |
 | Habitat | Dropdown: Woodland, Wetland, Grassland, Coast, Mountain, Urban, Garden, Other |
-| Subject Type | Dropdown: Bird, Mammal, Insect, Reptile, Amphibian, Marine, Other |
+| Subject Type | Dropdown: Bird, Mammal, Insect, Reptile, Amphibian, Marine, Other; positioned before Species |
 | Conditions | Dropdown: Clear, Overcast, Rain, Snow, Fog, Windy, Mixed |
 | Total Images; Total Videos; Cost | Number |
 | Start Time; End Time | Time |
-| Sighted | Dropdown: Yes, Briefly, No |
+| Sighted | Dropdown: Yes, Briefly, No; positioned beside Species |
 | Camera; Lens | Text |
 | Support | Dropdown: Handheld, Tripod, Monopod, Beanbag, Gimbal Head |
 | Hide / Camouflage | Dropdown: None, Permanent Hide, Portable Hide, Camouflage Clothing, Vehicle |
