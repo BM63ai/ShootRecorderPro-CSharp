@@ -97,7 +97,7 @@ Common dropdowns used below:
 | Habitat | Dropdown: Woodland, Wetland, Grassland, Coast, Mountain, Urban, Garden, Other |
 | Subject Type | Dropdown: Bird, Mammal, Insect, Reptile, Amphibian, Marine, Other; positioned before Species |
 | Conditions | Dropdown: Clear, Overcast, Rain, Snow, Fog, Windy, Mixed |
-| Total Images; Total Videos; Cost | Number |
+| Total Images; Total Videos | Number |
 | Start Time; End Time | Time |
 | Sighted | Dropdown: Yes, Briefly, No; positioned beside Species |
 | Camera; Lens | Text |
@@ -106,6 +106,7 @@ Common dropdowns used below:
 | Edit Status; Backup Status | Common dropdowns |
 | Behaviour Logged | Yes/No dropdown |
 | Permit | Dropdown: Not Required, Approved, Pending, N/A |
+| Cost | Currency number in Production |
 | Field Notes; Shoot Images | Notes text; up to four images |
 
 ## Sports (`sports`)

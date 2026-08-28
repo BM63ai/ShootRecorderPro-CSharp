@@ -115,13 +115,18 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
 
 /* Nine-control equipment sections use stable three-by-three grids. */
 @media(min-width:761px){
-  #shootForm:is([data-category="model"],[data-category="wedding"],[data-category="landscape"],[data-category="street-night"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #shootForm:is([data-category="model"],[data-category="wedding"],[data-category="landscape"],[data-category="street-night"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid>label{grid-column:auto!important}
+  #shootForm:is([data-category="model"],[data-category="wedding"],[data-category="landscape"],[data-category="street-night"],[data-category="wildlife"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #shootForm:is([data-category="model"],[data-category="wedding"],[data-category="landscape"],[data-category="street-night"],[data-category="wildlife"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid>label{grid-column:auto!important}
 
-  /* Wildlife keeps five equal primary fields and nine equal secondary fields. */
-  #shootForm[data-category="wildlife"] .details-grid{grid-template-columns:repeat(45,minmax(0,1fr))}
-  #shootForm[data-category="wildlife"] .details-grid>label:nth-child(-n+5){grid-column:span 9}
+  /* Wildlife keeps five equal primary fields and eight equal secondary fields. */
+  #shootForm[data-category="wildlife"] .details-grid{grid-template-columns:repeat(40,minmax(0,1fr))}
+  #shootForm[data-category="wildlife"] .details-grid>label:nth-child(-n+5){grid-column:span 8}
   #shootForm[data-category="wildlife"] .details-grid>label:nth-child(n+6){grid-column:span 5}
+
+  /* Landscape keeps five equal primary fields and seven equal secondary fields. */
+  #shootForm[data-category="landscape"] .details-grid{grid-template-columns:repeat(35,minmax(0,1fr))}
+  #shootForm[data-category="landscape"] .details-grid>label:nth-child(-n+5){grid-column:span 7}
+  #shootForm[data-category="landscape"] .details-grid>label:nth-child(n+6){grid-column:span 5}
 
   /* Street & Night keeps five equal primary fields and eight equal secondary fields. */
   #shootForm[data-category="street-night"] .details-grid{grid-template-columns:repeat(40,minmax(0,1fr))}
