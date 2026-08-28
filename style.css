@@ -90,7 +90,7 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
   .topbar nav button{width:100%;min-width:0;min-height:32px;height:32px;padding:5px;font-size:.7rem;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #guideBtn,#typeBtn{display:none}
   main,#formView.view.active{height:100%;min-height:0;overflow:hidden}
-  #directoryView.view.active,#dataView.view.active,#chooserView.view.active{height:100%;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+  #directoryView.view.active,#dataView.view.active,#chooserView.view.active{height:100%;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
   #formView{padding:0}
   #shootForm{display:grid;grid-template-rows:clamp(148px,20vh,160px) clamp(216px,29vh,238px) minmax(0,1fr);height:100%;min-height:0;gap:8px;overflow:hidden}
   #shootForm>.card,#shootForm .card{min-height:0;margin:0;padding:9px 12px;overflow:hidden}
