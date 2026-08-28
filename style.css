@@ -158,6 +158,12 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
   #shootForm:is([data-category="wedding"],[data-category="sports"],[data-category="product"],[data-category="property"]) .details-grid>label:nth-child(n+10):nth-child(-n+13){grid-column:span 2}
 }
 
+/* Centre Directory media and native Safari date/time values. */
+.record-photos{justify-content:center}
+input[type="date"],input[type="time"]{text-align:center}
+input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{width:100%;min-height:1em;margin:0;text-align:center}
+input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-edit{display:flex;align-items:center;justify-content:center;width:100%;padding:0}
+
 @media(orientation:landscape) and (min-width:1060px) and (max-width:1400px){
   .details-card h2,.equipment-card h2{font-size:.84rem}
   #shootForm:is([data-category="wedding"],[data-category="sports"],[data-category="product"],[data-category="property"]) .details-grid{grid-template-columns:repeat(20,minmax(0,1fr))}
