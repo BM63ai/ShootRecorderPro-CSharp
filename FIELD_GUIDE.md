@@ -53,19 +53,19 @@ Common dropdowns used below:
 | Visible fields | Type and behaviour |
 |---|---|
 | Shoot Title | Required text |
-| Project; Area; Location; Location No. | Text |
+| Project; Area; Location | Text |
 | Date | Date |
 | Subject | Dropdown: Mountains, Woodland, Coast, Waterfall, Countryside, Cityscape, Architecture, Other |
 | Shoot Type | Dropdown: Sunrise, Sunset, Seascape, Long Exposure, Panorama, Astrophotography, General |
 | Conditions | Dropdown: Clear, Partly Cloudy, Overcast, Rain, Snow, Fog, Stormy, Mixed |
-| Total Images; Total Videos; Cost | Number |
+| Total Images; Total Videos | Number |
 | Start Time; End Time | Time |
-| Successful | Dropdown: Yes, Partly, No |
 | Camera; Lens; Tripod / Support | Text |
 | Filters | Dropdown: None, Polariser, ND, Graduated ND, Multiple |
 | Edit Status; Backup Status | Common dropdowns |
 | Golden Hour | Yes/No dropdown |
 | Permit | Dropdown: Not Required, Approved, Pending, N/A |
+| Cost | Currency number in Production |
 | Shoot Notes; Shoot Images | Notes text; up to four images |
 
 ## Street & Night (`street-night`)

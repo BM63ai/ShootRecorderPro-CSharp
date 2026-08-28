@@ -115,8 +115,8 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
 
 /* Nine-control equipment sections use stable three-by-three grids. */
 @media(min-width:761px){
-  #shootForm:is([data-category="model"],[data-category="wedding"],[data-category="street-night"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #shootForm:is([data-category="model"],[data-category="wedding"],[data-category="street-night"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid>label{grid-column:auto!important}
+  #shootForm:is([data-category="model"],[data-category="wedding"],[data-category="landscape"],[data-category="street-night"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #shootForm:is([data-category="model"],[data-category="wedding"],[data-category="landscape"],[data-category="street-night"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid>label{grid-column:auto!important}
 
   /* Wildlife keeps five equal primary fields and nine equal secondary fields. */
   #shootForm[data-category="wildlife"] .details-grid{grid-template-columns:repeat(45,minmax(0,1fr))}
