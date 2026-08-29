@@ -86,6 +86,11 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
   #shootForm[data-category="wedding"] .equipment-grid>label:nth-child(7),
   #shootForm[data-category="wedding"] .equipment-grid>label:nth-child(10),
   #shootForm[data-category="wedding"] .equipment-grid>label:nth-child(11){grid-column:span 1!important}
+
+  /* Property has four equal primary fields and eight equal secondary fields. */
+  #shootForm[data-category="property"] .details-grid{grid-template-columns:repeat(32,minmax(0,1fr))!important}
+  #shootForm[data-category="property"] .details-grid>label:nth-child(-n+4){grid-column:span 8!important}
+  #shootForm[data-category="property"] .details-grid>label:nth-child(n+5){grid-column:span 4!important}
 }
 
 /* Top controls remain neutral until the user presses them. */

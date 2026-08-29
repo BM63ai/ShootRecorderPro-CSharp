@@ -153,7 +153,6 @@ Common dropdowns used below:
 
 | Visible fields | Type and behaviour |
 |---|---|
-| Shoot Title | Required text |
 | Client / Agent; Address; Job No.; Contact | Text |
 | Date | Date |
 | Property Type | Dropdown: House, Flat, Commercial, Retail, Office, Industrial, Land, Other |
