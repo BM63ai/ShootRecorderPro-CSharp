@@ -13,7 +13,7 @@ Common dropdowns used below:
 
 | Visible fields | Type and behaviour |
 |---|---|
-| Shoot Title | Required text; recognisable shoot name |
+| Shoot Title | Required text; shoot name |
 | Client; Studio; Location; Model No.; Model Name; Set No.; Styles | Text |
 | Date | Date |
 | Total Images; Total Videos | Number |
@@ -34,7 +34,7 @@ Common dropdowns used below:
 
 | Visible fields | Type and behaviour |
 |---|---|
-| Wedding Title | Required text; recognisable job name |
+| Wedding Title | Required text; job name |
 | Couple / Client; Venue; Ceremony; Couple Names; Booking No. | Text |
 | Wedding Date | Date |
 | Package | Dropdown: Ceremony Only, Half Day, Full Day, Custom |
