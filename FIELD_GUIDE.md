@@ -8,7 +8,6 @@ Common dropdowns used below:
 - **Paid:** No, Part Paid, Paid (default No)
 - **Edit Status:** Unedited, Selected, Editing, Retouching, Completed (default Unedited)
 - **Delivery Status:** Not Delivered, Preview Delivered, Part Delivered, Fully Delivered (default Not Delivered)
-- **Backup Status:** Not Backed Up, One Backup, Two Backups, Archived (default Not Backed Up)
 
 ## Model (`model`)
 
@@ -22,7 +21,8 @@ Common dropdowns used below:
 | Release; ID Photo; Content Share | Yes/No dropdown |
 | Paid | Paid dropdown |
 | Amount | Number (currency) |
-| Camera / Video Camera; Camera Name; Lighting Setup; Lighting Name | Text |
+| Camera / Video Camera; Camera Name; Lighting Setup | Text |
+| Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
 | Shoot Status | Edit Status options |
 | Client Delivery Status | Delivery Status options |
 | Shoot Notes | Text, maximum 1,000 characters |
@@ -42,7 +42,7 @@ Common dropdowns used below:
 | Paid; Amount | Paid dropdown; currency number |
 | Primary Camera; Backup Camera | Text |
 | Edit Status | Common Edit Status dropdown |
-| Gallery Delivery | Dropdown: Not Delivered, Preview Delivered, Fully Delivered |
+| Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
 | Preview Shared | Yes/No dropdown |
 | Contract | Dropdown: Not Received, Received, Signed |
 | Wedding Schedule | Dropdown: Not Received, Received, Confirmed, Updated |
@@ -62,7 +62,8 @@ Common dropdowns used below:
 | Start Time; End Time | Time |
 | Camera; Lens; Tripod / Support | Text |
 | Filters | Dropdown: None, Polariser, ND, Graduated ND, Multiple |
-| Edit Status; Backup Status | Common dropdowns |
+| Edit Status | Common dropdown |
+| Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
 | Golden Hour | Yes/No dropdown |
 | Permit | Dropdown: Not Required, Approved, Pending, N/A |
 | Cost | Currency number in Production |
@@ -83,7 +84,8 @@ Common dropdowns used below:
 | Permission | Dropdown: Not Required, Obtained, Restricted, N/A |
 | Camera; Lens; ISO Range | Text |
 | Support | Dropdown: Handheld, Tripod, Monopod, Gimbal |
-| Edit Status; Backup Status | Common dropdowns |
+| Edit Status | Common dropdown |
+| Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
 | Low Light; Flash Used; Long Exposure | Yes/No dropdown |
 | Shoot Notes; Shoot Images | Notes text; up to four images |
 
@@ -103,7 +105,8 @@ Common dropdowns used below:
 | Camera; Lens | Text |
 | Support | Dropdown: Handheld, Tripod, Monopod, Beanbag, Gimbal Head |
 | Hide / Camouflage | Dropdown: None, Permanent Hide, Portable Hide, Camouflage Clothing, Vehicle |
-| Edit Status; Backup Status | Common dropdowns |
+| Edit Status | Common dropdown |
+| Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
 | Behaviour Logged | Yes/No dropdown |
 | Permit | Dropdown: Not Required, Approved, Pending, N/A |
 | Cost | Currency number in Production |
