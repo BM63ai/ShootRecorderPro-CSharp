@@ -183,6 +183,11 @@ async function importText(text) { const parsed = JSON.parse(text); const incomin
 async function migrateLegacy() { const raw = localStorage.getItem(LEGACY_KEY); if (!raw) return; try { const parsed = JSON.parse(raw); const records = Array.isArray(parsed) ? parsed : parsed.shoots; if (Array.isArray(records) && !(await getAll()).length) for (const item of records) await putOne(normaliseRecord(item)); localStorage.removeItem(LEGACY_KEY); } catch (error) { console.warn("Legacy data was preserved because migration could not complete.", error); } }
 
 function bind() {
+  const releaseTopButtons = () => document.querySelectorAll("#appNav button.pressed").forEach(button => button.classList.remove("pressed"));
+  document.querySelectorAll("#appNav button").forEach(button => button.addEventListener("pointerdown", () => { releaseTopButtons(); button.classList.add("pressed"); }));
+  window.addEventListener("pointerup", releaseTopButtons);
+  window.addEventListener("pointercancel", releaseTopButtons);
+  window.addEventListener("blur", releaseTopButtons);
   $("homeBtn").addEventListener("click", () => showView("chooserView")); $("typeBtn").addEventListener("click", () => showView("chooserView"));
   $("newBtn").addEventListener("click", () => clearForm()); $("clearFormTopBtn").addEventListener("click", () => clearForm()); $("clearFormBtn").addEventListener("click", () => clearForm());
   $("clearImagesTopBtn").addEventListener("click", () => { photos = [null,null,null,null]; renderPhotos(); });

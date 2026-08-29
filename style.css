@@ -85,9 +85,10 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
   border-color:var(--line);
   box-shadow:none;
 }
-#appNav button:active {
+#appNav button:active,
+#appNav button.pressed {
   border-color:var(--green);
-  box-shadow:0 0 0 2px rgba(116,198,157,.25);
+  box-shadow:0 0 0 2px var(--green);
 }
 
 /* Fixed iPad landscape canvas: stable bands, uniform controls and square images. */
