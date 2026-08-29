@@ -63,7 +63,8 @@ Common dropdowns used below:
 | Conditions | Dropdown: Clear, Partly Cloudy, Overcast, Rain, Snow, Fog, Stormy, Mixed |
 | Total Images; Total Videos | Number |
 | Start Time; End Time | Time |
-| Camera; Lens; Tripod / Support | Text |
+| Camera; Lens | Text |
+| Tripod / Support | Dropdown: Handheld, Tripod, Monopod, Gimbal |
 | Filters | Dropdown: None, Polariser, ND, Graduated ND, Multiple |
 | Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
 | Edit Status | Common dropdown |
