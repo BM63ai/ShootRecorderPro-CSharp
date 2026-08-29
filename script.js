@@ -198,11 +198,15 @@ function clearForm(keepCategory = true) { $("recordId").value = ""; photos = [nu
 function updateNotesCount() { $("notesCount").textContent = $("notes").value.length; }
 function renderPhotos() {
   $("photoGrid").replaceChildren(...[0,1,2,3].map(index => {
-    const label = document.createElement("label"); label.className = "photo-slot";
-    const input = document.createElement("input"); input.type = "file"; input.accept = "image/*"; input.setAttribute("aria-label", `Choose image ${index + 1}`);
-    const preview = document.createElement("span"); preview.className = "photo-preview";
-    if (photos[index]) { const img = new Image(); img.src = photos[index]; img.alt = `Shoot image ${index + 1}`; img.addEventListener("click", e => { e.preventDefault(); $("largeImage").src = photos[index]; $("imageDialog").showModal(); }); preview.append(img); } else preview.textContent = `Image ${index + 1}`;
-    input.addEventListener("change", async () => { if (input.files[0]) { photos[index] = await compressImage(input.files[0]); renderPhotos(); } }); label.append(input, preview); return label;
+    const slot = document.createElement("div"); slot.className = "photo-slot";
+    const input = document.createElement("input"); input.type = "file"; input.accept = "image/*"; input.className = "photo-input"; input.setAttribute("aria-label", `${photos[index] ? "Replace" : "Choose"} image ${index + 1}`);
+    const preview = document.createElement("button"); preview.type = "button"; preview.className = "photo-preview"; preview.setAttribute("aria-label", photos[index] ? `View image ${index + 1}` : `Choose image ${index + 1}`);
+    if (photos[index]) {
+      const img = new Image(); img.src = photos[index]; img.alt = `Shoot image ${index + 1}`; preview.append(img);
+      preview.addEventListener("click", () => { $("largeImage").src = photos[index]; $("imageDialog").showModal(); });
+      const replace = document.createElement("button"); replace.type = "button"; replace.className = "replace-photo-btn"; replace.textContent = "Replace"; replace.setAttribute("aria-label", `Replace image ${index + 1}`); replace.addEventListener("click", () => input.click()); slot.append(input, preview, replace);
+    } else { preview.textContent = `Image ${index + 1}`; preview.addEventListener("click", () => input.click()); slot.append(input, preview); }
+    input.addEventListener("change", async () => { if (input.files[0]) { photos[index] = await compressImage(input.files[0]); markFormDirty(); renderPhotos(); } }); return slot;
   }));
 }
 function compressImage(file) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onerror = reject; reader.onload = () => { const img = new Image(); img.onerror = reject; img.onload = () => { const scale = Math.min(1, 1400 / Math.max(img.width, img.height)); const canvas = document.createElement("canvas"); canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale); canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height); resolve(canvas.toDataURL("image/jpeg", .8)); }; img.src = reader.result; }; reader.readAsDataURL(file); }); }

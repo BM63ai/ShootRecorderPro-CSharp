@@ -1,6 +1,6 @@
 # Shoot Recorder Pro Field Guide
 
-Shoot Recorder Pro stores records and images locally in the browser. Every record includes a stable category identifier and data version. **Shoot/Wedding Title** is required in every category; all other fields are optional and default to blank unless stated. Number fields accept zero or positive values, dates use the shared Day/Month/Year picker, time fields accept HH:MM input, notes allow 1,000 characters, and each record accepts four compressed images.
+Shoot Recorder Pro stores records and images locally in the browser. Every record includes a stable category identifier and data version. **Shoot/Wedding Title** is required in every category; all other fields are optional and default to blank unless stated. Number fields accept zero or positive values, dates use the shared Day/Month/Year picker, time fields accept HH:MM input, notes allow 1,000 characters, and each record accepts four compressed images that can be replaced individually.
 
 Common dropdowns used below:
 
