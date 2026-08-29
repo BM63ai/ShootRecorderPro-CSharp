@@ -68,6 +68,9 @@ let selectedCategory = "";
 let exportCategoryScope = "";
 let photos = [null, null, null, null];
 let dbPromise;
+let datePickerState = { year: 2026, month: 1, day: 1 };
+let datePickerInput = null;
+let datePickerDisplay = null;
 
 function openDb() {
   if (dbPromise) return dbPromise;
@@ -115,22 +118,62 @@ function normaliseRecord(record = {}) {
 
 function showView(id) { views.forEach(v => $(v).classList.toggle("active", v === id)); $("appNav").hidden = id === "chooserView"; window.scrollTo(0, 0); }
 function toast(message) { const el = $("toast"); el.textContent = message; el.classList.add("show"); clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove("show"), 2600); }
+function padDatePart(value) { return String(value).padStart(2, "0"); }
+function todayISO() { const now = new Date(); return `${now.getFullYear()}-${padDatePart(now.getMonth() + 1)}-${padDatePart(now.getDate())}`; }
+function parseISODate(value) {
+  const [year, month, day] = String(value || todayISO()).split("-").map(Number);
+  const parsed = new Date(year, month - 1, day);
+  return parsed.getFullYear() === year && parsed.getMonth() === month - 1 && parsed.getDate() === day ? { year, month, day } : parseISODate(todayISO());
+}
+function ordinalDay(day) { const mod100 = day % 100; if (mod100 >= 11 && mod100 <= 13) return `${day}th`; return `${day}${day % 10 === 1 ? "st" : day % 10 === 2 ? "nd" : day % 10 === 3 ? "rd" : "th"}`; }
+function displayDate(value) {
+  if (!value) return "";
+  const { year, month, day } = parseISODate(value); const date = new Date(year, month - 1, day);
+  return `${date.toLocaleDateString("en-GB", { weekday: "long" })} ${ordinalDay(day)} ${date.toLocaleDateString("en-GB", { month: "long" })} ${year}`;
+}
+function daysInMonth(year, month) { return new Date(year, month, 0).getDate(); }
+function renderDatePicker() {
+  datePickerState.day = Math.min(datePickerState.day, daysInMonth(datePickerState.year, datePickerState.month));
+  $("dateDayValue").textContent = padDatePart(datePickerState.day);
+  $("dateMonthValue").textContent = new Date(2020, datePickerState.month - 1, 1).toLocaleDateString("en-GB", { month: "short" });
+  $("dateYearValue").textContent = datePickerState.year;
+}
+function changeDatePart(part, delta) {
+  if (part === "day") { const date = new Date(datePickerState.year, datePickerState.month - 1, datePickerState.day + delta); datePickerState = { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() }; }
+  if (part === "month") { const date = new Date(datePickerState.year, datePickerState.month - 1 + delta, 1); datePickerState.year = date.getFullYear(); datePickerState.month = date.getMonth() + 1; }
+  if (part === "year") datePickerState.year = Math.min(2100, Math.max(1970, datePickerState.year + delta));
+  renderDatePicker();
+}
+function openDatePicker(input, display) { datePickerInput = input; datePickerDisplay = display; datePickerState = parseISODate(input.value); renderDatePicker(); $("datePickerModal").hidden = false; $("dateDayNext").focus(); }
+function closeDatePicker() { $("datePickerModal").hidden = true; datePickerDisplay?.focus(); }
+function applyDatePicker() { datePickerInput.value = `${datePickerState.year}-${padDatePart(datePickerState.month)}-${padDatePart(datePickerState.day)}`; datePickerDisplay.value = displayDate(datePickerInput.value); closeDatePicker(); }
+function normaliseTime(value) { const digits = String(value || "").replace(/\D/g, "").slice(0, 4); return digits.length <= 2 ? digits : `${digits.slice(0, 2)}:${digits.slice(2)}`; }
+function finishTime(value) { const digits = String(value || "").replace(/\D/g, "").slice(0, 4); if (!digits) return ""; const padded = digits.padEnd(4, "0"); return `${String(Math.min(Number(padded.slice(0, 2)) || 0, 23)).padStart(2, "0")}:${String(Math.min(Number(padded.slice(2, 4)) || 0, 59)).padStart(2, "0")}`; }
 function makeField(field) {
-  const label = document.createElement("label"); label.htmlFor = `field-${field.id}`; label.dataset.field = field.id; label.append(document.createTextNode(field.label));
+  const label = document.createElement("label"); label.dataset.field = field.id; label.append(document.createTextNode(field.label));
   let input;
   if (field.type === "select") {
     input = document.createElement("select"); input.append(new Option("Select", "")); field.options.forEach(option => input.append(new Option(option, option)));
     input.classList.add("placeholder-selected");
     input.addEventListener("change", () => input.classList.toggle("placeholder-selected", !input.value));
-  } else { input = document.createElement("input"); input.type = field.type; input.placeholder = field.placeholder || "Enter details"; if (field.type === "number") { input.min = "0"; input.step = field.id === "amount" || field.id === "cost" ? "0.01" : "1"; } }
-  input.id = `field-${field.id}`; input.name = field.id; input.required = field.required; input.value = field.type === "select" ? "" : (field.defaultValue || ""); label.append(input); return label;
+  } else if (field.type === "date") {
+    input = document.createElement("input"); input.type = "hidden"; input.id = `field-${field.id}`; input.name = field.id;
+    const display = document.createElement("input"); display.type = "text"; display.id = `field-${field.id}-display`; display.readOnly = true; display.placeholder = "Choose date"; display.className = "date-display";
+    label.htmlFor = display.id; display.addEventListener("click", () => openDatePicker(input, display)); display.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openDatePicker(input, display); } });
+    label.append(input, display); return label;
+  } else {
+    input = document.createElement("input"); input.type = field.type === "time" ? "text" : field.type; input.placeholder = field.type === "time" ? "HH:MM" : field.placeholder || "Enter details";
+    if (field.type === "time") { input.inputMode = "numeric"; input.autocomplete = "off"; input.maxLength = 5; input.addEventListener("input", event => { event.target.value = normaliseTime(event.target.value); }); input.addEventListener("blur", event => { event.target.value = finishTime(event.target.value); }); }
+    if (field.type === "number") { input.min = "0"; input.step = field.id === "amount" || field.id === "cost" ? "0.01" : "1"; }
+  }
+  input.id = `field-${field.id}`; input.name = field.id; input.required = field.required; input.value = field.type === "select" ? "" : (field.defaultValue || ""); label.htmlFor = input.id; label.append(input); return label;
 }
 function renderForm(category, values = {}) {
   currentCategory = category; const schema = CATEGORIES[category];
   $("shootForm").dataset.category = category;
   $("categoryKicker").textContent = schema.name; $("notesHeading").textContent = schema.notes;
   $("detailsGrid").replaceChildren(...schema.details.map(makeField)); $("equipmentGrid").replaceChildren(...schema.equipment.map(makeField));
-  [...schema.details, ...schema.equipment].forEach(field => { const input = $(`field-${field.id}`); if (values[field.id] !== undefined) input.value = values[field.id]; if (field.type === "select") input.classList.toggle("placeholder-selected", !input.value); });
+  [...schema.details, ...schema.equipment].forEach(field => { const input = $(`field-${field.id}`); if (values[field.id] !== undefined) input.value = values[field.id]; if (field.type === "select") input.classList.toggle("placeholder-selected", !input.value); if (field.type === "date") $(`field-${field.id}-display`).value = displayDate(input.value); });
   $("notes").value = values.__notes || ""; updateNotesCount(); renderPhotos();
 }
 function renderChooser() {
@@ -188,6 +231,9 @@ function bind() {
   window.addEventListener("pointerup", releaseTopButtons);
   window.addEventListener("pointercancel", releaseTopButtons);
   window.addEventListener("blur", releaseTopButtons);
+  [["dateDayPrev", "day", -1], ["dateDayNext", "day", 1], ["dateMonthPrev", "month", -1], ["dateMonthNext", "month", 1], ["dateYearPrev", "year", -1], ["dateYearNext", "year", 1]].forEach(([id, part, delta]) => $(id).addEventListener("click", () => changeDatePart(part, delta)));
+  $("datePickerCancel").addEventListener("click", closeDatePicker); $("datePickerApply").addEventListener("click", applyDatePicker);
+  $("datePickerModal").addEventListener("click", event => { if (event.target === $("datePickerModal")) closeDatePicker(); });
   $("homeBtn").addEventListener("click", () => showView("chooserView")); $("typeBtn").addEventListener("click", () => showView("chooserView"));
   $("newBtn").addEventListener("click", () => clearForm()); $("clearFormTopBtn").addEventListener("click", () => clearForm()); $("clearFormBtn").addEventListener("click", () => clearForm());
   $("clearImagesTopBtn").addEventListener("click", () => { photos = [null,null,null,null]; renderPhotos(); });

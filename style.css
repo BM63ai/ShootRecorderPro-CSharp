@@ -179,6 +179,23 @@ input[type="date"],input[type="time"]{text-align:center}
 input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:100%;margin:0;line-height:normal;text-align:center;transform:translateY(1px)}
 input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-edit{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;line-height:34px}
 
+/* Shared date and time controls, matching the standard Shoot Recorder. */
+.date-display{cursor:pointer;text-align:center}
+.date-picker-modal{position:fixed;inset:0;z-index:320;display:grid;place-items:center;padding:18px 14px calc(18px + env(safe-area-inset-bottom));background:rgba(5,8,11,.78)}
+.date-picker-modal[hidden]{display:none}
+.date-picker-dialog{width:min(100%,560px);padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:0 20px 60px rgba(0,0,0,.48)}
+.date-picker-dialog h2{margin:0 0 14px;font-size:1rem}
+.date-picker-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.date-stepper{display:grid;gap:7px}
+.date-stepper>span{color:var(--muted);font-size:.72rem;font-weight:800}
+.date-stepper-control{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;min-height:48px;overflow:hidden;border:1px solid var(--line);border-radius:7px;background:var(--surface2)}
+.date-stepper-control button{min-height:48px;padding:0;border:0;border-radius:0;background:transparent;color:var(--green);font-size:1.5rem;line-height:1}
+.date-stepper-control strong{font-size:1rem;font-weight:900;text-align:center}
+.date-picker-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+#datePickerApply{border-color:#f0ecdf;background:#f0ecdf;color:#151719}
+
+@media(max-width:520px){.date-picker-controls{grid-template-columns:1fr}.date-picker-dialog{max-height:90vh;overflow:auto}}
+
 @media(orientation:landscape) and (min-width:1060px) and (max-width:1400px){
   .details-card h2,.equipment-card h2{font-size:.84rem}
   #shootForm:is([data-category="wedding"],[data-category="sports"],[data-category="product"],[data-category="property"]) .details-grid{grid-template-columns:repeat(20,minmax(0,1fr))}
