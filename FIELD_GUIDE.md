@@ -21,10 +21,11 @@ Common dropdowns used below:
 | Release; ID Photo; Content Share | Yes/No dropdown |
 | Paid | Paid dropdown |
 | Amount | Number (currency) |
-| Camera / Video Camera; Camera Name; Lighting Setup | Text |
+| Camera / Video Camera; Lighting Setup | Text |
 | Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
 | Shoot Status | Edit Status options |
 | Client Delivery Status | Delivery Status options |
+| Production layout | Three rows: Camera / Lighting / Image Format; Status / Delivery / Content; Release / ID Photo / Paid / Amount |
 | Shoot Notes | Text, maximum 1,000 characters |
 | Shoot Images | Up to four local images |
 | Directory summary | Model, Client, Studio, Location, Style, Date only, in that order |

@@ -21,8 +21,8 @@ const MODEL_DIRECTORY_FIELDS = [f("modelName", "Model"), f("client", "Client"), 
 const CATEGORIES = {
   model: {
     name: "Model", icon: "M", description: "Studio, location and portfolio shoots", notes: "Shoot Notes", images: "Shoot Images",
-    details: [f("title", "Shoot Title", "text", [], "E.g. Studio Portrait Session", true), f("client", "Client", "text", [], "Client Name Or Brand"), f("date", "Date", "date"), f("studio", "Studio"), f("location", "Location"), f("modelNo", "Model No."), f("modelName", "Model Name"), f("setNo", "Set No."), f("styles", "Styles"), ...commonCounts, ...paid],
-    equipment: [f("cameraType", "Camera / Video Camera"), f("cameraName", "Camera Name"), f("lightingSetup", "Lighting Setup"), imageFormat, f("editStatus", "Shoot Status", "select", COMMON.edit, "", false, "Unedited"), f("deliveryStatus", "Client Delivery Status", "select", COMMON.delivery, "", false, "Not Delivered"), f("contentShare", "Content Share", "select", COMMON.yesNo, "", false, "No"), f("release", "Release", "select", COMMON.yesNo, "", false, "No"), f("idPhoto", "ID Photo", "select", COMMON.yesNo, "", false, "No")]
+    details: [f("title", "Shoot Title", "text", [], "E.g. Studio Portrait Session", true), f("client", "Client", "text", [], "Client Name Or Brand"), f("date", "Date", "date"), f("studio", "Studio"), f("location", "Location"), f("modelNo", "Model No."), f("modelName", "Model Name"), f("setNo", "Set No."), f("styles", "Styles"), ...commonCounts],
+    equipment: [f("cameraType", "Camera / Video Camera"), f("lightingSetup", "Lighting Setup"), imageFormat, f("editStatus", "Shoot Status", "select", COMMON.edit, "", false, "Unedited"), f("deliveryStatus", "Client Delivery Status", "select", COMMON.delivery, "", false, "Not Delivered"), f("contentShare", "Content", "select", COMMON.yesNo, "", false, "No"), f("release", "Release", "select", COMMON.yesNo, "", false, "No"), f("idPhoto", "ID Photo", "select", COMMON.yesNo, "", false, "No"), ...paid]
   },
   wedding: {
     name: "Wedding", icon: "W", description: "Ceremonies, receptions and couples", notes: "Wedding Notes", images: "Wedding Images",

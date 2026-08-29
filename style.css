@@ -38,16 +38,6 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
 #shootForm input[type="date"]{display:block;box-sizing:border-box;inline-size:100%;width:100%;max-width:100%;min-width:0;min-inline-size:0;height:42px;min-height:42px;line-height:1.1;-webkit-appearance:none;appearance:none}
 .details-grid,.equipment-grid{grid-auto-flow:row;align-items:end}
 
-@media(min-width:1060px){
-  #shootForm[data-category="model"] .equipment-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
-  #shootForm[data-category="model"] .equipment-grid>label:nth-child(-n+4){grid-column:span 3}
-  #shootForm[data-category="model"] .equipment-grid>label:nth-child(5){grid-column:span 3}
-  #shootForm[data-category="model"] .equipment-grid>label:nth-child(6){grid-column:span 3}
-  #shootForm[data-category="model"] .equipment-grid>label:nth-child(7){grid-column:span 2}
-  #shootForm[data-category="model"] .equipment-grid>label:nth-child(8),
-  #shootForm[data-category="model"] .equipment-grid>label:nth-child(9){grid-column:span 2}
-}
-
 @media(orientation:landscape) and (min-width:1060px) and (max-width:1400px){
   html,body{overflow-x:hidden}
   .app-shell{width:100%;max-width:none;padding:8px 10px}
@@ -128,8 +118,14 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
 
 /* Nine-control equipment sections use stable three-by-three grids. */
 @media(min-width:761px){
-  #shootForm:is([data-category="model"],[data-category="wedding"],[data-category="landscape"],[data-category="street-night"],[data-category="wildlife"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #shootForm:is([data-category="model"],[data-category="wedding"],[data-category="landscape"],[data-category="street-night"],[data-category="wildlife"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid>label{grid-column:auto!important}
+  #shootForm:is([data-category="wedding"],[data-category="landscape"],[data-category="street-night"],[data-category="wildlife"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #shootForm:is([data-category="wedding"],[data-category="landscape"],[data-category="street-night"],[data-category="wildlife"],[data-category="property"],[data-category="product"],[data-category="sports"]) .equipment-grid>label{grid-column:auto!important}
+
+  /* Model uses three equal controls per row, with Paid and Amount sharing one control width. */
+  #shootForm[data-category="model"] .equipment-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #shootForm[data-category="model"] .equipment-grid>label:nth-child(-n+8){grid-column:span 2!important}
+  #shootForm[data-category="model"] .equipment-grid>label:nth-child(9),
+  #shootForm[data-category="model"] .equipment-grid>label:nth-child(10){grid-column:span 1!important}
 
   /* Wildlife keeps five equal primary fields and eight equal secondary fields. */
   #shootForm[data-category="wildlife"] .details-grid{grid-template-columns:repeat(40,minmax(0,1fr))}
