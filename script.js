@@ -16,6 +16,7 @@ const commonCounts = [f("totalImages", "Total Images", "number", [], "0"), f("to
 const paid = [f("paid", "Paid", "select", COMMON.paid, "", false, "No"), f("amount", "Amount (£)", "number", [], "0.00")];
 const editDelivery = [f("editStatus", "Edit Status", "select", COMMON.edit, "", false, "Unedited"), f("deliveryStatus", "Delivery Status", "select", COMMON.delivery, "", false, "Not Delivered")];
 const imageFormat = f("imageFormat", "Image Format", "select", ["DNG", "HEIF", "JPG", "RAW", "RAW + JPG", "TIFF"]);
+const MODEL_DIRECTORY_FIELDS = [f("modelName", "Model"), f("client", "Client"), f("studio", "Studio"), f("location", "Location"), f("styles", "Style"), f("date", "Date")];
 
 const CATEGORIES = {
   model: {
@@ -167,8 +168,8 @@ async function renderDirectory() {
   if (!shown.length) { $("recordList").innerHTML = `<div class="empty-state">No matching shoots saved yet.</div>`; return; }
   $("recordList").replaceChildren(...shown.map(record => {
     const schema = CATEGORIES[record.category]; const card = document.createElement("article"); card.className = "record-card";
-    const summaryKeys = [...schema.details, ...schema.equipment].filter(field => record.fields[field.id]).slice(1, 7);
-    card.innerHTML = `<div class="record-head"><div><span class="category-badge">${schema.name}</span><h2>${escapeHtml(record.fields.title || "Untitled shoot")}</h2><p>${formatDate(record.fields.date)}</p></div><div class="record-actions"><button class="edit">Edit</button><button class="delete danger">Delete</button></div></div><dl>${summaryKeys.map(field => `<div><dt>${field.label}</dt><dd>${escapeHtml(record.fields[field.id])}</dd></div>`).join("")}</dl><div class="record-photos">${record.photos.map((src,i) => `<img src="${src}" alt="Shoot image ${i+1}">`).join("")}</div>`;
+    const summaryKeys = record.category === "model" ? MODEL_DIRECTORY_FIELDS : [...schema.details, ...schema.equipment].filter(field => record.fields[field.id]).slice(1, 7);
+    card.innerHTML = `<div class="record-head"><div><span class="category-badge">${schema.name}</span><h2>${escapeHtml(record.fields.title || "Untitled shoot")}</h2><p>${formatDate(record.fields.date)}</p></div><div class="record-actions"><button class="edit">Edit</button><button class="delete danger">Delete</button></div></div><dl>${summaryKeys.map(field => `<div><dt>${field.label}</dt><dd>${escapeHtml(field.id === "date" ? formatDate(record.fields.date) : record.fields[field.id] || "Not recorded")}</dd></div>`).join("")}</dl><div class="record-photos">${record.photos.map((src,i) => `<img src="${src}" alt="Shoot image ${i+1}">`).join("")}</div>`;
     card.querySelector(".edit").addEventListener("click", () => editRecord(record.id)); card.querySelector(".delete").addEventListener("click", async () => { if (confirm(`Delete “${record.fields.title || "Untitled shoot"}”?`)) { await removeOne(record.id); await renderDirectory(); toast("Record deleted"); } });
     card.querySelectorAll(".record-photos img").forEach(img => img.addEventListener("click", () => { $("largeImage").src = img.src; $("imageDialog").showModal(); })); return card;
   }));

@@ -27,6 +27,7 @@ Common dropdowns used below:
 | Client Delivery Status | Delivery Status options |
 | Shoot Notes | Text, maximum 1,000 characters |
 | Shoot Images | Up to four local images |
+| Directory summary | Model, Client, Studio, Location, Style, Date only, in that order |
 
 ## Wedding (`wedding`)
 
