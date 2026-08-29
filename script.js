@@ -71,6 +71,15 @@ let dbPromise;
 let datePickerState = { year: 2026, month: 1, day: 1 };
 let datePickerInput = null;
 let datePickerDisplay = null;
+let measuredViewportWidth = 0;
+let viewportResizeFrame = 0;
+
+function syncAppHeight(force = false) {
+  const width = Math.round(window.innerWidth); const height = Math.round(window.innerHeight);
+  if (!height || (!force && width === measuredViewportWidth && document.documentElement.style.getPropertyValue("--app-height"))) return;
+  measuredViewportWidth = width; document.documentElement.style.setProperty("--app-height", `${height}px`);
+}
+function scheduleAppHeightSync(force = false) { cancelAnimationFrame(viewportResizeFrame); viewportResizeFrame = requestAnimationFrame(() => syncAppHeight(force)); }
 
 function openDb() {
   if (dbPromise) return dbPromise;
@@ -244,5 +253,8 @@ function bind() {
   $("clearAllBtn").addEventListener("click", async () => { if (!confirm("Permanently delete all locally stored shoot records?")) return; for (const item of await getAll()) await removeOne(item.id); toast("All local data cleared"); });
   $("guideBtn").addEventListener("click", showGuide); $("closeGuideBtn").addEventListener("click", () => $("guideDialog").close()); $("closeImageBtn").addEventListener("click", () => $("imageDialog").close());
 }
-async function init() { renderChooser(); $("categoryFilter").append(new Option("All photography types", ""), ...Object.entries(CATEGORIES).map(([id, item]) => new Option(item.name, id))); bind(); await openDb(); await migrateLegacy(); }
+async function init() {
+  syncAppHeight(true); window.addEventListener("resize", () => scheduleAppHeightSync()); window.addEventListener("orientationchange", () => { scheduleAppHeightSync(true); setTimeout(() => syncAppHeight(true), 350); });
+  renderChooser(); $("categoryFilter").append(new Option("All photography types", ""), ...Object.entries(CATEGORIES).map(([id, item]) => new Option(item.name, id))); bind(); await openDb(); await migrateLegacy();
+}
 init().catch(error => { console.error(error); alert("Shoot Recorder Pro could not open its local database."); });
