@@ -80,7 +80,7 @@ Common dropdowns used below:
 | Project; Area; Location | Text |
 | Date | Date |
 | Shoot Type | Dropdown: Street, Night, Street & Night |
-| Subject | Dropdown: People, Architecture, Transport, Signs, Nightlife, Urban Details, Documentary, Other |
+| Subject | Dropdown: People, Architecture, Transport, Nightlife, Urban Details, Other |
 | Conditions | Dropdown: Daylight, Dusk, Night, Rain, Fog, Busy, Quiet, Mixed |
 | Total Images; Total Videos | Number |
 | Start Time; End Time | Time |
