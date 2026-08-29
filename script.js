@@ -22,7 +22,7 @@ const CATEGORIES = {
   model: {
     name: "Model", icon: "M", description: "Studio, location and portfolio shoots", notes: "Shoot Notes", images: "Shoot Images",
     details: [f("title", "Shoot Title", "text", [], "E.g. Studio Portrait Session", true), f("client", "Client", "text", [], "Client Name Or Brand"), f("date", "Date", "date"), f("studio", "Studio"), f("location", "Location"), f("modelNo", "Model No."), f("modelName", "Model Name"), f("setNo", "Set No."), f("styles", "Styles"), ...commonCounts],
-    equipment: [f("cameraType", "Camera / Video Camera"), f("lightingSetup", "Lighting Setup"), imageFormat, f("editStatus", "Shoot Status", "select", COMMON.edit, "", false, "Unedited"), f("deliveryStatus", "Client Delivery Status", "select", COMMON.delivery, "", false, "Not Delivered"), f("contentShare", "Content", "select", COMMON.yesNo, "", false, "No"), f("release", "Release", "select", COMMON.yesNo, "", false, "No"), f("idPhoto", "ID Photo", "select", COMMON.yesNo, "", false, "No"), ...paid]
+    equipment: [f("cameraType", "Camera / Video Camera"), f("lightingSetup", "Lighting Setup"), imageFormat, f("editStatus", "Shoot Status", "select", COMMON.edit, "", false, "Unedited"), f("deliveryStatus", "Client Delivery Status", "select", COMMON.delivery, "", false, "Not Delivered"), f("contentShare", "Content Share", "select", COMMON.yesNo, "", false, "No"), f("release", "Release", "select", COMMON.yesNo, "", false, "No"), f("idPhoto", "ID Photo", "select", COMMON.yesNo, "", false, "No"), ...paid]
   },
   wedding: {
     name: "Wedding", icon: "W", description: "Ceremonies, receptions and couples", notes: "Wedding Notes", images: "Wedding Images",
@@ -71,6 +71,16 @@ let dbPromise;
 let datePickerState = { year: 2026, month: 1, day: 1 };
 let datePickerInput = null;
 let datePickerDisplay = null;
+let formDirty = false;
+let pendingLeaveAction = null;
+
+function markFormDirty() { formDirty = true; }
+function requestFormLeave(action) {
+  if ($("formView").classList.contains("active") && formDirty) { pendingLeaveAction = action; $("unsavedDialog").showModal(); return; }
+  action();
+}
+function stayOnUnsavedShoot() { pendingLeaveAction = null; $("unsavedDialog").close(); }
+function leaveUnsavedShoot() { const action = pendingLeaveAction; pendingLeaveAction = null; formDirty = false; $("unsavedDialog").close(); action?.(); }
 
 function openDb() {
   if (dbPromise) return dbPromise;
@@ -146,7 +156,7 @@ function changeDatePart(part, delta) {
 }
 function openDatePicker(input, display) { datePickerInput = input; datePickerDisplay = display; datePickerState = parseISODate(input.value); renderDatePicker(); $("datePickerModal").hidden = false; $("dateDayNext").focus(); }
 function closeDatePicker() { $("datePickerModal").hidden = true; datePickerDisplay?.focus(); }
-function applyDatePicker() { datePickerInput.value = `${datePickerState.year}-${padDatePart(datePickerState.month)}-${padDatePart(datePickerState.day)}`; datePickerDisplay.value = displayDate(datePickerInput.value); closeDatePicker(); }
+function applyDatePicker() { datePickerInput.value = `${datePickerState.year}-${padDatePart(datePickerState.month)}-${padDatePart(datePickerState.day)}`; datePickerDisplay.value = displayDate(datePickerInput.value); markFormDirty(); closeDatePicker(); }
 function normaliseTime(value) { const digits = String(value || "").replace(/\D/g, "").slice(0, 4); return digits.length <= 2 ? digits : `${digits.slice(0, 2)}:${digits.slice(2)}`; }
 function finishTime(value) { const digits = String(value || "").replace(/\D/g, "").slice(0, 4); if (!digits) return ""; const padded = digits.padEnd(4, "0"); return `${String(Math.min(Number(padded.slice(0, 2)) || 0, 23)).padStart(2, "0")}:${String(Math.min(Number(padded.slice(2, 4)) || 0, 59)).padStart(2, "0")}`; }
 function makeField(field) {
@@ -174,7 +184,7 @@ function renderForm(category, values = {}) {
   $("categoryKicker").textContent = schema.name; $("notesHeading").textContent = schema.notes;
   $("detailsGrid").replaceChildren(...schema.details.map(makeField)); $("equipmentGrid").replaceChildren(...schema.equipment.map(makeField));
   [...schema.details, ...schema.equipment].forEach(field => { const input = $(`field-${field.id}`); if (values[field.id] !== undefined) input.value = values[field.id]; if (field.type === "select") input.classList.toggle("placeholder-selected", !input.value); if (field.type === "date") $(`field-${field.id}-display`).value = displayDate(input.value); });
-  $("notes").value = values.__notes || ""; updateNotesCount(); renderPhotos();
+  $("notes").value = values.__notes || ""; updateNotesCount(); renderPhotos(); formDirty = false;
 }
 function renderChooser() {
   $("categoryCards").replaceChildren(...Object.entries(CATEGORIES).map(([id, item]) => {
@@ -201,7 +211,7 @@ function collectRecord() {
   [...schema.details, ...schema.equipment].forEach(field => fields[field.id] = $(`field-${field.id}`).value.trim());
   return { id: $("recordId").value || `${Date.now().toString(36)}-${crypto.randomUUID?.() || Math.random().toString(36).slice(2)}`, category: currentCategory, dataVersion: DATA_VERSION, fields, notes: $("notes").value.trim(), photos: photos.filter(Boolean), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
 }
-async function saveCurrent(event) { event?.preventDefault(); if (!$("shootForm").reportValidity()) return; const previous = $("recordId").value ? await getOne($("recordId").value) : null; const fresh = collectRecord(); const record = previous ? { ...previous, ...fresh, fields: { ...(previous.fields || {}), ...fresh.fields }, createdAt: previous.createdAt || fresh.createdAt } : fresh; await putOne(record); $("recordId").value = record.id; toast(`${CATEGORIES[currentCategory].name} record saved`); }
+async function saveCurrent(event) { event?.preventDefault(); if (!$("shootForm").reportValidity()) return; const previous = $("recordId").value ? await getOne($("recordId").value) : null; const fresh = collectRecord(); const record = previous ? { ...previous, ...fresh, fields: { ...(previous.fields || {}), ...fresh.fields }, createdAt: previous.createdAt || fresh.createdAt } : fresh; await putOne(record); $("recordId").value = record.id; formDirty = false; toast(`${CATEGORIES[currentCategory].name} record saved`); }
 function formatDate(value) { if (!value) return "Not recorded"; const d = new Date(`${value}T12:00:00`); return Number.isNaN(d.valueOf()) ? value : new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(d); }
 async function renderDirectory() {
   const records = (await Promise.all((await getAll()).map(item => getOne(item.id)))).map(normaliseRecord).sort((a,b) => String(b.fields.date || b.updatedAt).localeCompare(String(a.fields.date || a.updatedAt)));
@@ -234,11 +244,14 @@ function bind() {
   [["dateDayPrev", "day", -1], ["dateDayNext", "day", 1], ["dateMonthPrev", "month", -1], ["dateMonthNext", "month", 1], ["dateYearPrev", "year", -1], ["dateYearNext", "year", 1]].forEach(([id, part, delta]) => $(id).addEventListener("click", () => changeDatePart(part, delta)));
   $("datePickerCancel").addEventListener("click", closeDatePicker); $("datePickerApply").addEventListener("click", applyDatePicker);
   $("datePickerModal").addEventListener("click", event => { if (event.target === $("datePickerModal")) closeDatePicker(); });
-  $("homeBtn").addEventListener("click", () => showView("chooserView")); $("typeBtn").addEventListener("click", () => showView("chooserView"));
-  $("newBtn").addEventListener("click", () => clearForm()); $("clearFormTopBtn").addEventListener("click", () => clearForm()); $("clearFormBtn").addEventListener("click", () => clearForm());
-  $("clearImagesTopBtn").addEventListener("click", () => { photos = [null,null,null,null]; renderPhotos(); });
+  $("shootForm").addEventListener("input", markFormDirty); $("shootForm").addEventListener("change", markFormDirty);
+  $("unsavedStayBtn").addEventListener("click", stayOnUnsavedShoot); $("unsavedLeaveBtn").addEventListener("click", leaveUnsavedShoot); $("unsavedDialog").addEventListener("cancel", event => { event.preventDefault(); stayOnUnsavedShoot(); });
+  window.addEventListener("beforeunload", event => { if (!formDirty) return; event.preventDefault(); event.returnValue = ""; });
+  $("homeBtn").addEventListener("click", () => requestFormLeave(() => showView("chooserView"))); $("typeBtn").addEventListener("click", () => requestFormLeave(() => showView("chooserView")));
+  $("newBtn").addEventListener("click", () => requestFormLeave(() => clearForm())); $("clearFormTopBtn").addEventListener("click", () => requestFormLeave(() => clearForm())); $("clearFormBtn").addEventListener("click", () => requestFormLeave(() => clearForm()));
+  $("clearImagesTopBtn").addEventListener("click", () => { photos = [null,null,null,null]; renderPhotos(); markFormDirty(); });
   $("saveTopBtn").addEventListener("click", () => $("shootForm").requestSubmit()); $("shootForm").addEventListener("submit", saveCurrent); $("notes").addEventListener("input", updateNotesCount);
-  $("directoryBtn").addEventListener("click", async () => { if ($("formView").classList.contains("active")) $("categoryFilter").value = currentCategory; showView("directoryView"); await renderDirectory(); }); $("dataBtn").addEventListener("click", () => { exportCategoryScope = $("directoryView").classList.contains("active") ? $("categoryFilter").value : ""; updateExportScope(); showView("dataView"); });
+  $("directoryBtn").addEventListener("click", () => requestFormLeave(async () => { if ($("formView").classList.contains("active")) $("categoryFilter").value = currentCategory; showView("directoryView"); await renderDirectory(); })); $("dataBtn").addEventListener("click", () => requestFormLeave(() => { exportCategoryScope = $("directoryView").classList.contains("active") ? $("categoryFilter").value : ""; updateExportScope(); showView("dataView"); }));
   $("search").addEventListener("input", renderDirectory); $("categoryFilter").addEventListener("change", renderDirectory); $("exportBtn").addEventListener("click", exportData); $("importBtn").addEventListener("click", () => $("importFile").click());
   $("importFile").addEventListener("change", async event => { try { await importText(await event.target.files[0].text()); } catch (error) { alert(error.message); } event.target.value = ""; });
   $("clearAllBtn").addEventListener("click", async () => { if (!confirm("Permanently delete all locally stored shoot records?")) return; for (const item of await getAll()) await removeOne(item.id); toast("All local data cleared"); });

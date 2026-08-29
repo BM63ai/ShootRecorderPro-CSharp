@@ -170,4 +170,5 @@ Common dropdowns used below:
 - Loading or importing a record automatically opens/displays its saved category.
 - Older records without a category are treated as Model records. Unknown older properties are retained in the stored record and exported again.
 - Changing category starts a clean form, so values cannot leak between categories.
+- Leaving or clearing a changed form before saving displays the **Shoot Not Saved** warning.
 - Wildlife location information is not sent anywhere by the application.
