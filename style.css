@@ -157,10 +157,12 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
   #shootForm[data-category="model"] .details-grid>label:nth-child(n+6):nth-child(-n+9){grid-column:span 9}
   #shootForm[data-category="model"] .details-grid>label:nth-child(n+10){grid-column:span 6}
 
-  /* Wildlife keeps five equal primary fields and eight equal secondary fields. */
-  #shootForm[data-category="wildlife"] .details-grid{grid-template-columns:repeat(40,minmax(0,1fr))}
-  #shootForm[data-category="wildlife"] .details-grid>label:nth-child(-n+5){grid-column:span 8}
-  #shootForm[data-category="wildlife"] .details-grid>label:nth-child(n+6){grid-column:span 5}
+  /* Wildlife: both time fields match Location; the other five lower fields are equal. */
+  #shootForm[data-category="wildlife"] .details-grid{grid-template-columns:repeat(25,minmax(0,1fr))}
+  #shootForm[data-category="wildlife"] .details-grid>label:nth-child(-n+5){grid-column:span 5}
+  #shootForm[data-category="wildlife"] .details-grid>label:nth-child(n+6):nth-child(-n+10){grid-column:span 3}
+  #shootForm[data-category="wildlife"] .details-grid>label:nth-child(11),
+  #shootForm[data-category="wildlife"] .details-grid>label:nth-child(12){grid-column:span 5}
 
   /* Landscape keeps five equal primary fields and seven equal secondary fields. */
   #shootForm[data-category="landscape"] .details-grid{grid-template-columns:repeat(35,minmax(0,1fr))}

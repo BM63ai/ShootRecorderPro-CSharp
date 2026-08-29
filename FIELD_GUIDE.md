@@ -104,7 +104,6 @@ Common dropdowns used below:
 | Conditions | Dropdown: Clear, Overcast, Rain, Snow, Fog, Windy, Mixed |
 | Total Images; Total Videos | Number |
 | Start Time; End Time | Time |
-| Sighted | Dropdown: Yes, Briefly, No; positioned beside Species |
 | Camera; Lens | Text |
 | Support | Dropdown: Handheld, Tripod, Monopod, Beanbag, Gimbal Head |
 | Hide / Camouflage | Dropdown: None, Permanent Hide, Portable Hide, Camouflage Clothing, Vehicle |
