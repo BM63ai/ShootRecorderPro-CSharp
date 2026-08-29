@@ -41,8 +41,8 @@ Common dropdowns used below:
 | Start Time; End Time | Time |
 | Paid; Amount | Paid dropdown; currency number |
 | Primary Camera; Backup Camera | Text |
-| Edit Status | Common Edit Status dropdown |
 | Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
+| Edit Status | Common Edit Status dropdown |
 | Preview Shared | Yes/No dropdown |
 | Contract | Dropdown: Not Received, Received, Signed |
 | Wedding Schedule | Dropdown: Not Received, Received, Confirmed, Updated |
@@ -62,8 +62,8 @@ Common dropdowns used below:
 | Start Time; End Time | Time |
 | Camera; Lens; Tripod / Support | Text |
 | Filters | Dropdown: None, Polariser, ND, Graduated ND, Multiple |
-| Edit Status | Common dropdown |
 | Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
+| Edit Status | Common dropdown |
 | Golden Hour | Yes/No dropdown |
 | Permit | Dropdown: Not Required, Approved, Pending, N/A |
 | Cost | Currency number in Production |
@@ -84,8 +84,8 @@ Common dropdowns used below:
 | Permission | Dropdown: Not Required, Obtained, Restricted, N/A |
 | Camera; Lens; ISO Range | Text |
 | Support | Dropdown: Handheld, Tripod, Monopod, Gimbal |
-| Edit Status | Common dropdown |
 | Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
+| Edit Status | Common dropdown |
 | Low Light; Flash Used; Long Exposure | Yes/No dropdown |
 | Shoot Notes; Shoot Images | Notes text; up to four images |
 
@@ -105,8 +105,8 @@ Common dropdowns used below:
 | Camera; Lens | Text |
 | Support | Dropdown: Handheld, Tripod, Monopod, Beanbag, Gimbal Head |
 | Hide / Camouflage | Dropdown: None, Permanent Hide, Portable Hide, Camouflage Clothing, Vehicle |
-| Edit Status | Common dropdown |
 | Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
+| Edit Status | Common dropdown |
 | Behaviour Logged | Yes/No dropdown |
 | Permit | Dropdown: Not Required, Approved, Pending, N/A |
 | Cost | Currency number in Production |
