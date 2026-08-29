@@ -35,12 +35,13 @@ Common dropdowns used below:
 | Visible fields | Type and behaviour |
 |---|---|
 | Wedding Title | Required text; recognisable job name |
-| Couple / Client; Venue; Ceremony; Booking No.; Couple Names | Text |
+| Couple / Client; Venue; Ceremony; Couple Names; Booking No. | Text |
 | Wedding Date | Date |
 | Package | Dropdown: Ceremony Only, Half Day, Full Day, Custom |
 | Coverage | Dropdown: Preparations, Ceremony, Reception, Full Day, Custom |
 | Total Images; Total Videos | Number |
 | Start Time; End Time | Time |
+| Wedding layout | Times are in Production; Images/Videos share the Ceremony column; Paid/Amount share one Production column |
 | Paid; Amount | Paid dropdown; currency number |
 | Primary Camera; Backup Camera | Text |
 | Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |

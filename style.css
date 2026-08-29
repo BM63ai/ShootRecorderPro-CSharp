@@ -69,6 +69,25 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
   #clearImagesBtn{min-height:32px;padding:5px 10px;font-size:.7rem}
 }
 
+/* Wedding-specific grouped rows and paired half-width controls. */
+@media(min-width:761px){
+  #shootForm[data-category="wedding"] .details-grid{grid-template-columns:repeat(30,minmax(0,1fr))!important}
+  #shootForm[data-category="wedding"] .details-grid>label:nth-child(-n+5){grid-column:span 6!important}
+  #shootForm[data-category="wedding"] .details-grid>label:nth-child(6){grid-column:span 9!important}
+  #shootForm[data-category="wedding"] .details-grid>label:nth-child(n+7):nth-child(-n+9){grid-column:span 5!important}
+  #shootForm[data-category="wedding"] .details-grid>label:nth-child(10),
+  #shootForm[data-category="wedding"] .details-grid>label:nth-child(11){grid-column:span 3!important}
+
+  #shootForm[data-category="wedding"] .equipment-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  #shootForm[data-category="wedding"] .equipment-grid>label:nth-child(-n+5),
+  #shootForm[data-category="wedding"] .equipment-grid>label:nth-child(8),
+  #shootForm[data-category="wedding"] .equipment-grid>label:nth-child(9){grid-column:span 2!important}
+  #shootForm[data-category="wedding"] .equipment-grid>label:nth-child(6),
+  #shootForm[data-category="wedding"] .equipment-grid>label:nth-child(7),
+  #shootForm[data-category="wedding"] .equipment-grid>label:nth-child(10),
+  #shootForm[data-category="wedding"] .equipment-grid>label:nth-child(11){grid-column:span 1!important}
+}
+
 /* Top controls remain neutral until the user presses them. */
 #appNav button:hover,
 #appNav button:focus-visible {
