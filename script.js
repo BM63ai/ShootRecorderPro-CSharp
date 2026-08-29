@@ -204,7 +204,7 @@ function renderPhotos() {
     if (photos[index]) {
       const img = new Image(); img.src = photos[index]; img.alt = `Shoot image ${index + 1}`; preview.append(img);
       preview.addEventListener("click", () => { $("largeImage").src = photos[index]; $("imageDialog").showModal(); });
-      const replace = document.createElement("button"); replace.type = "button"; replace.className = "replace-photo-btn"; replace.textContent = "Replace"; replace.setAttribute("aria-label", `Replace image ${index + 1}`); replace.addEventListener("click", () => input.click()); slot.append(input, preview, replace);
+      const replace = document.createElement("button"); replace.type = "button"; replace.className = "replace-photo-btn"; replace.innerHTML = '<span aria-hidden="true">&#8635;</span> Change'; replace.setAttribute("aria-label", `Replace image ${index + 1}`); replace.addEventListener("click", () => input.click()); slot.append(input, preview, replace);
     } else { preview.textContent = `Image ${index + 1}`; preview.addEventListener("click", () => input.click()); slot.append(input, preview); }
     input.addEventListener("change", async () => { if (input.files[0]) { photos[index] = await compressImage(input.files[0]); markFormDirty(); renderPhotos(); } }); return slot;
   }));
