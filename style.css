@@ -127,6 +127,11 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
   #shootForm[data-category="model"] .equipment-grid>label:nth-child(9),
   #shootForm[data-category="model"] .equipment-grid>label:nth-child(10){grid-column:span 1!important}
 
+  /* Model keeps five equal primary fields and eight equal secondary fields. */
+  #shootForm[data-category="model"] .details-grid{grid-template-columns:repeat(40,minmax(0,1fr))}
+  #shootForm[data-category="model"] .details-grid>label:nth-child(-n+5){grid-column:span 8}
+  #shootForm[data-category="model"] .details-grid>label:nth-child(n+6){grid-column:span 5}
+
   /* Wildlife keeps five equal primary fields and eight equal secondary fields. */
   #shootForm[data-category="wildlife"] .details-grid{grid-template-columns:repeat(40,minmax(0,1fr))}
   #shootForm[data-category="wildlife"] .details-grid>label:nth-child(-n+5){grid-column:span 8}
