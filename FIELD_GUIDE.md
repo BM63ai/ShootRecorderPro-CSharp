@@ -84,12 +84,12 @@ Common dropdowns used below:
 | Conditions | Dropdown: Daylight, Dusk, Night, Rain, Fog, Busy, Quiet, Mixed |
 | Total Images; Total Videos | Number |
 | Start Time; End Time | Time |
-| Permission | Dropdown: Not Required, Obtained, Restricted, N/A |
+| Permission | Production dropdown: Not Required, Obtained, Restricted, N/A |
 | Camera; Lens; ISO Range | Text |
 | Support | Dropdown: Handheld, Tripod, Monopod, Gimbal |
 | Image Format | Dropdown: DNG, HEIF, JPG, RAW, RAW + JPG, TIFF |
 | Edit Status | Common dropdown |
-| Low Light; Flash Used; Long Exposure | Yes/No dropdown |
+| Flash Used; Long Exposure | Yes/No dropdown |
 | Shoot Notes; Shoot Images | Notes text; up to four images |
 
 ## Wildlife (`wildlife`)
