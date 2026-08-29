@@ -72,12 +72,14 @@ let datePickerState = { year: 2026, month: 1, day: 1 };
 let datePickerInput = null;
 let datePickerDisplay = null;
 let measuredViewportWidth = 0;
+let measuredViewportHeight = 0;
 let viewportResizeFrame = 0;
 
 function syncAppHeight(force = false) {
-  const width = Math.round(window.innerWidth); const height = Math.round(window.innerHeight);
-  if (!height || (!force && width === measuredViewportWidth && document.documentElement.style.getPropertyValue("--app-height"))) return;
-  measuredViewportWidth = width; document.documentElement.style.setProperty("--app-height", `${height}px`);
+  const width = Math.round(window.innerWidth); const height = Math.round(Math.max(window.innerHeight, window.visualViewport?.height || 0));
+  const widthChanged = width !== measuredViewportWidth; const heightGrew = height > measuredViewportHeight;
+  if (!height || (!force && !widthChanged && !heightGrew)) return;
+  measuredViewportWidth = width; measuredViewportHeight = height; document.documentElement.style.setProperty("--app-height", `${height}px`);
 }
 function scheduleAppHeightSync(force = false) { cancelAnimationFrame(viewportResizeFrame); viewportResizeFrame = requestAnimationFrame(() => syncAppHeight(force)); }
 
@@ -254,7 +256,11 @@ function bind() {
   $("guideBtn").addEventListener("click", showGuide); $("closeGuideBtn").addEventListener("click", () => $("guideDialog").close()); $("closeImageBtn").addEventListener("click", () => $("imageDialog").close());
 }
 async function init() {
-  syncAppHeight(true); window.addEventListener("resize", () => scheduleAppHeightSync()); window.addEventListener("orientationchange", () => { scheduleAppHeightSync(true); setTimeout(() => syncAppHeight(true), 350); });
+  syncAppHeight(true);
+  const recheckAppHeight = () => { scheduleAppHeightSync(); [120, 400, 900, 1600].forEach(delay => setTimeout(() => syncAppHeight(), delay)); };
+  window.addEventListener("resize", recheckAppHeight); window.visualViewport?.addEventListener("resize", recheckAppHeight); window.addEventListener("pageshow", recheckAppHeight);
+  window.addEventListener("orientationchange", () => { scheduleAppHeightSync(true); setTimeout(() => syncAppHeight(true), 350); });
+  recheckAppHeight();
   renderChooser(); $("categoryFilter").append(new Option("All photography types", ""), ...Object.entries(CATEGORIES).map(([id, item]) => new Option(item.name, id))); bind(); await openDb(); await migrateLegacy();
 }
 init().catch(error => { console.error(error); alert("Shoot Recorder Pro could not open its local database."); });
