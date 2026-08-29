@@ -162,10 +162,10 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
   #shootForm[data-category="wildlife"] .details-grid>label:nth-child(-n+8){grid-column:span 2}
   #shootForm[data-category="wildlife"] .details-grid>label:nth-child(n+9){grid-column:span 1}
 
-  /* Landscape keeps five equal primary fields and seven equal secondary fields. */
-  #shootForm[data-category="landscape"] .details-grid{grid-template-columns:repeat(35,minmax(0,1fr))}
-  #shootForm[data-category="landscape"] .details-grid>label:nth-child(-n+5){grid-column:span 7}
-  #shootForm[data-category="landscape"] .details-grid>label:nth-child(n+6){grid-column:span 5}
+  /* Landscape: Images/Videos and Start/End each combine to one primary-field width. */
+  #shootForm[data-category="landscape"] .details-grid{grid-template-columns:repeat(10,minmax(0,1fr))}
+  #shootForm[data-category="landscape"] .details-grid>label:nth-child(-n+8){grid-column:span 2}
+  #shootForm[data-category="landscape"] .details-grid>label:nth-child(n+9){grid-column:span 1}
 
   /* Street & Night: Images/Videos and Start/End each combine to one primary-field width. */
   #shootForm[data-category="street-night"] .details-grid{grid-template-columns:repeat(10,minmax(0,1fr))}
