@@ -52,7 +52,7 @@ const CATEGORIES = {
   product: {
     name: "Product", icon: "assets/category-icons/product.jpg", description: "Commercial and catalogue", notes: "Product Notes", images: "Product Images",
     details: [f("title", "Shoot Title", "text", [], "Job name", true), f("client", "Client / Brand"), f("date", "Date", "date"), f("studio", "Studio"), f("product", "Product"), f("jobNo", "Job No."), f("productCode", "Product Code"), f("shootType", "Shoot Type", "select", ["Catalogue", "E-commerce", "Advertising", "Packaging", "Still Life", "Lifestyle", "360-degree"]), f("background", "Background", "select", ["White", "Black", "Grey", "Coloured", "Transparent Required", "Environmental", "Custom"]), ...commonCounts],
-    equipment: [...paid, f("camera", "Camera"), f("lens", "Lens"), f("lightingSetup", "Lighting Setup"), f("backdrop", "Backdrop / Surface"), ...editDelivery, f("usageRights", "Usage Rights", "select", ["Not Agreed", "Web", "Print", "Advertising", "Full Rights", "Restricted"])]
+    equipment: [f("camera", "Camera"), f("lens", "Lens"), f("lightingSetup", "Lighting Setup"), f("backdrop", "Backdrop / Surface"), ...editDelivery, f("usageRights", "Usage Rights", "select", ["Not Agreed", "Web", "Print", "Advertising", "Full Rights", "Restricted"]), ...paid]
   },
   property: {
     name: "Property", icon: "assets/category-icons/property.jpg", description: "Real estate and property", notes: "Property Notes", images: "Property Images",
