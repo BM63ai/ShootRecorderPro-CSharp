@@ -226,6 +226,13 @@ input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-e
 
 @media(max-width:520px){.date-picker-controls{grid-template-columns:1fr}.date-picker-dialog{max-height:90vh;overflow:auto}}
 
+/* Photography type artwork */
+.category-card{min-height:190px;padding:18px;overflow:hidden;transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease}
+.category-card:hover,.category-card:focus-visible{border-color:#59615e;background:#1b1f21;box-shadow:0 8px 22px rgba(0,0,0,.22);transform:translateY(-2px)}
+.category-icon{display:block;width:68px;height:68px;border:1px solid #3d4442;border-radius:12px;background:#111416;overflow:hidden;box-shadow:0 5px 14px rgba(0,0,0,.28)}
+.category-icon img{display:block;width:100%;height:100%;object-fit:cover}
+.category-card:hover .category-icon,.category-card:focus-visible .category-icon{border-color:rgba(116,198,157,.65)}
+
 @media(orientation:landscape) and (min-width:1060px) and (max-width:1400px){
   .details-card h2,.equipment-card h2{font-size:.84rem}
   #shootForm:is([data-category="wedding"],[data-category="sports"],[data-category="product"],[data-category="property"]) .details-grid{grid-template-columns:repeat(20,minmax(0,1fr))}
