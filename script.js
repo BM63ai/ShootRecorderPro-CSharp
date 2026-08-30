@@ -47,7 +47,7 @@ const CATEGORIES = {
   sports: {
     name: "Sports", icon: "assets/category-icons/sports.jpg", description: "Competitions and action", notes: "Event Notes", images: "Event Images",
     details: [f("title", "Shoot Title", "text", [], "Job name", true), f("client", "Client / Publication"), f("date", "Date", "date"), f("sport", "Sport", "select", ["Football", "Rugby", "Cricket", "Athletics", "Cycling", "Motorsport", "Tennis", "Boxing", "Swimming", "Other"]), f("venue", "Venue"), f("jobNo", "Job No."), f("eventMatch", "Event / Match"), f("teams", "Teams / Competitors"), f("coverage", "Coverage", "select", ["Full Event", "First Half", "Second Half", "Selected Period", "Individual Competitor", "Custom"]), ...commonCounts],
-    equipment: [...paid, f("camera", "Camera"), f("lens", "Lens"), f("support", "Support", "select", ["Handheld", "Monopod", "Tripod", "Gimbal"]), ...editDelivery, f("accreditation", "Accreditation", "select", ["Not Required", "Pending", "Approved", "Refused"]), f("usageRights", "Usage Rights", "select", ["Not Agreed", "Editorial", "Commercial", "Full Rights", "Restricted"])]
+    equipment: [f("camera", "Camera"), f("lens", "Lens"), f("support", "Support", "select", ["Handheld", "Monopod", "Tripod", "Gimbal"]), ...editDelivery, f("usageRights", "Usage Rights", "select", ["Not Agreed", "Editorial", "Commercial", "Full Rights", "Restricted"]), f("accreditation", "Accreditation", "select", ["Not Required", "Pending", "Approved", "Refused"]), ...paid]
   },
   product: {
     name: "Product", icon: "assets/category-icons/product.jpg", description: "Commercial and catalogue", notes: "Product Notes", images: "Product Images",
