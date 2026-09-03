@@ -233,6 +233,27 @@ input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-e
 .category-icon img{display:block;width:100%;height:100%;object-fit:cover}
 .category-card:hover .category-icon,.category-card:focus-visible .category-icon{border-color:rgba(116,198,157,.65)}
 
+/* Searchable reusable-entry controls */
+.custom-list-field{position:relative}
+#shootForm .custom-list-field>input{padding-right:32px}
+.custom-select-toggle{position:absolute;right:1px;bottom:1px;width:30px;min-width:30px;height:40px;min-height:40px;padding:0;border:0;border-left:1px solid var(--line);border-radius:0 5px 5px 0;background:linear-gradient(180deg,#22282b,#171b1d);color:var(--muted);font-size:1rem;font-weight:600;line-height:1}
+.custom-select-toggle:hover,.custom-select-toggle:focus-visible,.custom-select-toggle[aria-expanded="true"]{border-left-color:var(--green);background:#25302b;color:var(--green);box-shadow:none}
+.custom-select-menu{position:fixed;z-index:1000;overflow:auto;padding:4px;border:1px solid #44504c;border-radius:7px;background:#13181d;box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 0 1px rgba(116,198,157,.08)}
+.custom-select-option{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;border-bottom:1px solid #293139}
+.custom-select-option:last-of-type{border-bottom:0}
+.custom-select-value,.custom-select-remove,.custom-select-add{min-height:34px;border:0;border-radius:3px;background:transparent;box-shadow:none}
+.custom-select-value{overflow:hidden;padding:7px 8px;text-align:left;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem;font-weight:500}
+.custom-select-value:hover,.custom-select-value:focus-visible{background:#202b35;border-color:transparent;color:#fff}
+.custom-select-remove{width:30px;padding:0;color:#8f9995;font-size:1.05rem;font-weight:500}
+.custom-select-remove:hover,.custom-select-remove:focus-visible{background:#382426;border-color:transparent;color:#ffc0c0}
+.custom-select-add{display:block;width:100%;padding:7px 8px;text-align:left;color:var(--green);font-size:.7rem;font-weight:700}
+.custom-select-add:hover,.custom-select-add:focus-visible{background:#1b2c25;border-color:transparent}
+.custom-select-empty{padding:8px;margin:0;color:var(--muted);font-size:.68rem;text-align:center}
+
+@media(orientation:landscape) and (min-width:900px) and (max-height:850px){
+  .custom-select-toggle{height:32px;min-height:32px}
+}
+
 @media(orientation:landscape) and (min-width:1060px) and (max-width:1400px){
   .details-card h2,.equipment-card h2{font-size:.84rem}
   #shootForm:is([data-category="wedding"],[data-category="sports"],[data-category="product"],[data-category="property"]) .details-grid{grid-template-columns:repeat(20,minmax(0,1fr))}
