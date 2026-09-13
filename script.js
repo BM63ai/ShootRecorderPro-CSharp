@@ -77,8 +77,17 @@ let datePickerDisplay = null;
 let formDirty = false;
 let pendingLeaveAction = null;
 let customMenuState = null;
+let imageGallery = [];
+let imageGalleryIndex = 0;
 
-function markFormDirty() { formDirty = true; }
+function updateNewEntryState() {
+  const button = $("newEntryBtn");
+  if (button) {
+    button.disabled = !$("recordId")?.value || formDirty;
+    button.title = button.disabled ? "Save the current entry before starting a new one" : `Start a blank ${CATEGORIES[currentCategory]?.name || "shoot"} entry`;
+  }
+}
+function markFormDirty() { formDirty = true; updateNewEntryState(); }
 function requestFormLeave(action) {
   if ($("formView").classList.contains("active") && formDirty) { pendingLeaveAction = action; $("unsavedDialog").showModal(); return; }
   action();
@@ -190,7 +199,7 @@ function normaliseRecord(record = {}) {
   return { ...record, category, fields, notes: record.notes ?? fields.shootNotes ?? "", photos: Array.isArray(record.photos) ? record.photos.slice(0, 4) : [], dataVersion: DATA_VERSION };
 }
 
-function showView(id) { closeCustomMenu(); views.forEach(v => $(v).classList.toggle("active", v === id)); $("appNav").hidden = id === "chooserView"; window.scrollTo(0, 0); }
+function showView(id) { closeCustomMenu(); views.forEach(v => $(v).classList.toggle("active", v === id)); $("appNav").hidden = id === "chooserView"; document.documentElement.classList.toggle("directory-open", id === "directoryView"); document.body.classList.toggle("directory-open", id === "directoryView"); window.scrollTo(0, 0); }
 function toast(message) { const el = $("toast"); el.textContent = message; el.classList.add("show"); clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove("show"), 2600); }
 function padDatePart(value) { return String(value).padStart(2, "0"); }
 function todayISO() { const now = new Date(); return `${now.getFullYear()}-${padDatePart(now.getMonth() + 1)}-${padDatePart(now.getDate())}`; }
@@ -254,7 +263,7 @@ function renderForm(category, values = {}) {
   $("categoryKicker").textContent = schema.name; $("notesHeading").textContent = schema.notes;
   $("detailsGrid").replaceChildren(...schema.details.map(makeField)); $("equipmentGrid").replaceChildren(...schema.equipment.map(makeField));
   [...schema.details, ...schema.equipment].forEach(field => { const input = $(`field-${field.id}`); if (values[field.id] !== undefined) input.value = values[field.id]; if (field.type === "select") input.classList.toggle("placeholder-selected", !input.value); if (field.type === "date") $(`field-${field.id}-display`).value = displayDate(input.value); });
-  $("notes").value = values.__notes || ""; updateNotesCount(); renderPhotos(); formDirty = false;
+  $("notes").value = values.__notes || ""; updateNotesCount(); renderPhotos(); formDirty = false; updateNewEntryState();
 }
 function renderChooser() {
   $("categoryCards").replaceChildren(...Object.entries(CATEGORIES).map(([id, item]) => {
@@ -264,7 +273,7 @@ function renderChooser() {
   }));
 }
 function openCategory(id, fresh = true) { currentCategory = id; if (fresh) { $("recordId").value = ""; photos = [null, null, null, null]; } renderForm(id); showView("formView"); }
-function clearForm(keepCategory = true) { $("recordId").value = ""; photos = [null, null, null, null]; renderForm(keepCategory ? currentCategory : "model"); }
+function clearForm(keepCategory = true) { $("recordId").value = ""; photos = [null, null, null, null]; renderForm(keepCategory ? currentCategory : "model"); updateNewEntryState(); }
 function updateNotesCount() { $("notesCount").textContent = $("notes").value.length; }
 function renderPhotos() {
   $("photoGrid").replaceChildren(...[0,1,2,3].map(index => {
@@ -278,13 +287,30 @@ function renderPhotos() {
     input.addEventListener("change", async () => { if (input.files[0]) { photos[index] = await compressImage(input.files[0]); markFormDirty(); renderPhotos(); } }); return slot;
   }));
 }
+function showGalleryImage(index) {
+  if (!imageGallery.length) return;
+  imageGalleryIndex = (index + imageGallery.length) % imageGallery.length;
+  $("largeImage").src = imageGallery[imageGalleryIndex];
+  $("largeImage").alt = `Shoot image ${imageGalleryIndex + 1} of ${imageGallery.length}`;
+}
+function openImageGallery(images, index) {
+  imageGallery = images.filter(Boolean);
+  showGalleryImage(index);
+  $("imageDialog").showModal();
+}
+function closeImageGallery() {
+  $("imageDialog").close();
+  imageGallery = [];
+  imageGalleryIndex = 0;
+  $("largeImage").removeAttribute("src");
+}
 function compressImage(file) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onerror = reject; reader.onload = () => { const img = new Image(); img.onerror = reject; img.onload = () => { const scale = Math.min(1, 1400 / Math.max(img.width, img.height)); const canvas = document.createElement("canvas"); canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale); canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height); resolve(canvas.toDataURL("image/jpeg", .8)); }; img.src = reader.result; }; reader.readAsDataURL(file); }); }
 function collectRecord() {
   const schema = CATEGORIES[currentCategory]; const fields = {};
   [...schema.details, ...schema.equipment].forEach(field => fields[field.id] = $(`field-${field.id}`).value.trim());
   return { id: $("recordId").value || `${Date.now().toString(36)}-${crypto.randomUUID?.() || Math.random().toString(36).slice(2)}`, category: currentCategory, dataVersion: DATA_VERSION, fields, notes: $("notes").value.trim(), photos: photos.filter(Boolean), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
 }
-async function saveCurrent(event) { event?.preventDefault(); if (!$("shootForm").reportValidity()) return; const previous = $("recordId").value ? await getOne($("recordId").value) : null; const fresh = collectRecord(); const record = previous ? { ...previous, ...fresh, fields: { ...(previous.fields || {}), ...fresh.fields }, createdAt: previous.createdAt || fresh.createdAt } : fresh; await putOne(record); rememberRecordCustomValues(record); $("recordId").value = record.id; formDirty = false; toast(`${CATEGORIES[currentCategory].name} record saved`); }
+async function saveCurrent(event) { event?.preventDefault(); if (!$("shootForm").reportValidity()) return; const previous = $("recordId").value ? await getOne($("recordId").value) : null; const fresh = collectRecord(); const record = previous ? { ...previous, ...fresh, fields: { ...(previous.fields || {}), ...fresh.fields }, createdAt: previous.createdAt || fresh.createdAt } : fresh; await putOne(record); rememberRecordCustomValues(record); $("recordId").value = record.id; formDirty = false; updateNewEntryState(); toast(`${CATEGORIES[currentCategory].name} record saved`); }
 function formatDate(value) { if (!value) return "Not recorded"; const d = new Date(`${value}T12:00:00`); return Number.isNaN(d.valueOf()) ? value : new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(d); }
 async function renderDirectory() {
   const records = (await Promise.all((await getAll()).map(item => getOne(item.id)))).map(normaliseRecord).sort((a,b) => String(b.fields.date || b.updatedAt).localeCompare(String(a.fields.date || a.updatedAt)));
@@ -297,10 +323,10 @@ async function renderDirectory() {
     const summaryKeys = record.category === "model" ? MODEL_DIRECTORY_FIELDS : [...schema.details, ...schema.equipment].filter(field => record.fields[field.id]).slice(1, 7);
     card.innerHTML = `<div class="record-head"><div><span class="category-badge">${schema.name}</span><h2>${escapeHtml(record.fields.title || "Untitled shoot")}</h2><p>${formatDate(record.fields.date)}</p></div><div class="record-actions"><button class="edit">Edit</button><button class="delete danger">Delete</button></div></div><dl>${summaryKeys.map(field => `<div><dt>${field.label}</dt><dd>${escapeHtml(field.id === "date" ? formatDate(record.fields.date) : record.fields[field.id] || "Not recorded")}</dd></div>`).join("")}</dl><div class="record-photos">${record.photos.map((src,i) => `<img src="${src}" alt="Shoot image ${i+1}">`).join("")}</div>`;
     card.querySelector(".edit").addEventListener("click", () => editRecord(record.id)); card.querySelector(".delete").addEventListener("click", async () => { if (confirm(`Delete “${record.fields.title || "Untitled shoot"}”?`)) { await removeOne(record.id); await renderDirectory(); toast("Record deleted"); } });
-    card.querySelectorAll(".record-photos img").forEach(img => img.addEventListener("click", () => { $("largeImage").src = img.src; $("imageDialog").showModal(); })); return card;
+    card.querySelectorAll(".record-photos img").forEach((img, index) => img.addEventListener("click", () => openImageGallery(record.photos, index))); return card;
   }));
 }
-async function editRecord(id) { const record = normaliseRecord(await getOne(id)); $("recordId").value = record.id; photos = [...record.photos, null, null, null, null].slice(0,4); renderForm(record.category, { ...record.fields, __notes: record.notes }); $("recordId").value = record.id; showView("formView"); }
+async function editRecord(id) { const record = normaliseRecord(await getOne(id)); $("recordId").value = record.id; photos = [...record.photos, null, null, null, null].slice(0,4); renderForm(record.category, { ...record.fields, __notes: record.notes }); $("recordId").value = record.id; updateNewEntryState(); showView("formView"); }
 function escapeHtml(value) { const div = document.createElement("div"); div.textContent = value ?? ""; return div.innerHTML; }
 function showGuide() { const schema = CATEGORIES[currentCategory]; $("guideTitle").textContent = `${schema.name} Field Guide`; $("guideContent").innerHTML = [...schema.details, ...schema.equipment].map(field => `<section><h3>${field.label}${field.required ? " *" : ""}</h3><p><strong>Type:</strong> ${field.type}${field.defaultValue ? ` · <strong>Default:</strong> ${field.defaultValue}` : ""}${field.options.length ? `<br><strong>Options:</strong> ${field.options.join(", ")}` : ""}</p></section>`).join("") + `<section><h3>${schema.notes}</h3><p>Free text notes, up to 1,000 characters.</p></section><section><h3>${schema.images}</h3><p>Up to four representative images, compressed and stored locally.</p></section>`; $("guideDialog").showModal(); }
 function updateExportScope() { const category = exportCategoryScope && CATEGORIES[exportCategoryScope]; $("exportBtn").textContent = category ? `Save ${category.name} Data` : "Save Full Database"; $("exportScope").textContent = category ? `This backup will contain ${category.name} records only.` : "This backup will contain records from all photography types."; }
@@ -316,6 +342,12 @@ function bind() {
   window.addEventListener("blur", releaseTopButtons);
   document.addEventListener("pointerdown", event => { if (customMenuState && !customMenuState.panel.contains(event.target) && !customMenuState.input.parentElement.contains(event.target)) closeCustomMenu(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && customMenuState) { const input = customMenuState.input; closeCustomMenu(); input.focus(); } });
+  document.addEventListener("keydown", event => {
+    if (!$("imageDialog").open) return;
+    if (event.key === "ArrowLeft") { event.preventDefault(); showGalleryImage(imageGalleryIndex - 1); }
+    if (event.key === "ArrowRight") { event.preventDefault(); showGalleryImage(imageGalleryIndex + 1); }
+  });
+  document.addEventListener("wheel", event => { if ($("imageDialog").open) event.preventDefault(); }, { passive: false });
   window.addEventListener("resize", closeCustomMenu); window.addEventListener("scroll", closeCustomMenu, true);
   [["dateDayPrev", "day", -1], ["dateDayNext", "day", 1], ["dateMonthPrev", "month", -1], ["dateMonthNext", "month", 1], ["dateYearPrev", "year", -1], ["dateYearNext", "year", 1]].forEach(([id, part, delta]) => $(id).addEventListener("click", () => changeDatePart(part, delta)));
   $("datePickerCancel").addEventListener("click", closeDatePicker); $("datePickerApply").addEventListener("click", applyDatePicker);
@@ -324,6 +356,11 @@ function bind() {
   $("unsavedStayBtn").addEventListener("click", stayOnUnsavedShoot); $("unsavedLeaveBtn").addEventListener("click", leaveUnsavedShoot); $("unsavedDialog").addEventListener("cancel", event => { event.preventDefault(); stayOnUnsavedShoot(); });
   window.addEventListener("beforeunload", event => { if (!formDirty) return; event.preventDefault(); event.returnValue = ""; });
   $("homeBtn").addEventListener("click", () => requestFormLeave(() => showView("chooserView"))); $("typeBtn").addEventListener("click", () => requestFormLeave(() => showView("chooserView")));
+  $("newEntryBtn").addEventListener("click", () => {
+    if (!$("recordId").value || formDirty) { toast("Save the current entry before starting a new one"); return; }
+    clearForm(true);
+    showView("formView");
+  });
   $("newBtn").addEventListener("click", () => requestFormLeave(() => clearForm())); $("clearFormTopBtn").addEventListener("click", () => requestFormLeave(() => clearForm())); $("clearFormBtn").addEventListener("click", () => requestFormLeave(() => clearForm()));
   $("clearImagesTopBtn").addEventListener("click", () => { photos = [null,null,null,null]; renderPhotos(); markFormDirty(); });
   $("saveTopBtn").addEventListener("click", () => $("shootForm").requestSubmit()); $("shootForm").addEventListener("submit", saveCurrent); $("notes").addEventListener("input", updateNotesCount);
@@ -331,9 +368,9 @@ function bind() {
   $("search").addEventListener("input", renderDirectory); $("categoryFilter").addEventListener("change", renderDirectory); $("exportBtn").addEventListener("click", exportData); $("importBtn").addEventListener("click", () => $("importFile").click());
   $("importFile").addEventListener("change", async event => { try { await importText(await event.target.files[0].text()); } catch (error) { alert(error.message); } event.target.value = ""; });
   $("clearAllBtn").addEventListener("click", async () => { if (!confirm("Permanently delete all locally stored shoot records?")) return; for (const item of await getAll()) await removeOne(item.id); toast("All local data cleared"); });
-  $("guideBtn").addEventListener("click", showGuide); $("closeGuideBtn").addEventListener("click", () => $("guideDialog").close()); $("closeImageBtn").addEventListener("click", () => $("imageDialog").close());
+  $("guideBtn").addEventListener("click", showGuide); $("closeGuideBtn").addEventListener("click", () => $("guideDialog").close()); $("closeImageBtn").addEventListener("click", closeImageGallery); $("imageDialog").addEventListener("close", () => { imageGallery = []; imageGalleryIndex = 0; });
 }
 async function init() {
-  renderChooser(); $("categoryFilter").append(new Option("All photography types", ""), ...Object.entries(CATEGORIES).map(([id, item]) => new Option(item.name, id))); bind(); await openDb(); await migrateLegacy(); (await getAll()).map(normaliseRecord).forEach(rememberRecordCustomValues);
+  renderChooser(); $("categoryFilter").append(new Option("All photography types", ""), ...Object.entries(CATEGORIES).map(([id, item]) => new Option(item.name, id))); bind(); updateNewEntryState(); await openDb(); await migrateLegacy(); (await getAll()).map(normaliseRecord).forEach(rememberRecordCustomValues);
 }
 init().catch(error => { console.error(error); alert("Shoot Recorder Pro could not open its local database."); });

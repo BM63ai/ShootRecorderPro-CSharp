@@ -1,0 +1,48 @@
+{
+  "name": "shoot-recorder-pro",
+  "version": "1.0.3",
+  "description": "Local-first Windows photography shoot recorder.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.bm63ai.shootrecorderpro",
+    "productName": "Shoot Recorder Pro",
+    "asar": true,
+    "files": [
+      "assets/**/*",
+      "apple-touch-icon.png",
+      "FIELD_GUIDE.md",
+      "icon-192.png",
+      "icon-512.png",
+      "icon.svg",
+      "index.html",
+      "main.js",
+      "manifest.webmanifest",
+      "script.js",
+      "style.css"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "icon-512.png",
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

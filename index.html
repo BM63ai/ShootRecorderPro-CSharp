@@ -10,7 +10,7 @@
   <link rel="icon" href="icon-512.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20260903-custom-dropdowns">
+  <link rel="stylesheet" href="style.css?v=20260905-auto-scale">
 </head>
 <body>
   <div class="app-shell">
@@ -19,14 +19,14 @@
         <img src="icon-512.png" alt=""><span>Shoot Recorder Pro</span>
       </button>
       <nav id="appNav" aria-label="Application" hidden>
+        <button id="newEntryBtn" type="button">New Entry</button>
         <button id="newBtn" type="button">Clear Entry</button>
         <button id="saveTopBtn" type="button">Save Entry</button>
         <button id="clearFormTopBtn" type="button">Clear Form</button>
         <button id="clearImagesTopBtn" type="button">Clear Images</button>
         <button id="directoryBtn" type="button">Directory</button>
         <button id="dataBtn" type="button">Load / Save</button>
-        <button id="guideBtn" type="button">Field Guide</button>
-        <button id="typeBtn" type="button">Photography Type</button>
+        <button id="typeBtn" type="button">Shoot Menu</button>
       </nav>
     </header>
 
@@ -57,7 +57,7 @@
       <section id="dataView" class="view">
         <div class="section-heading"><div><h1>Load / Save</h1><p>Back up or restore records and their embedded images.</p></div></div>
         <section class="card data-card">
-          <button id="importBtn" type="button">Load Database</button><button id="exportBtn" type="button">Save Full Database</button><input id="importFile" type="file" accept="application/json,.json" hidden>
+          <button id="importBtn" type="button">Load Database</button><button id="exportBtn" type="button">Save Full Database</button><button id="guideBtn" type="button">Field Guide</button><input id="importFile" type="file" accept="application/json,.json" hidden>
           <p id="exportScope">This backup will contain records from all photography types.</p>
           <p>Existing records without a category are safely treated as Model records. Loading can merge with or replace local records.</p>
         </section>

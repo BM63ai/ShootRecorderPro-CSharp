@@ -1,0 +1,15 @@
+node_modules/
+dist/
+npm-debug.log*
+Native/bin/
+Native/obj/
+Native/SingleExe/bin/
+Native/SingleExe/obj/
+Native/SingleExe/RunData*/
+Native/SingleExe/RunTest*/
+Native/SingleExe/TestInstall/
+Native/SingleExe/app.ico
+Native/SingleExe/ui.zip
+Native/SingleExe/payload.zip
+Native/SingleExe/*smoke*.txt
+Native/SingleExe/GenerateIcon.exe
