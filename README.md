@@ -54,5 +54,5 @@ The non-Electron Windows edition is in `Native/`. Its C# WinForms/WebView2 host 
 the existing interface to preserve the established layout and behaviour. Run
 `Native/SingleExe/build.ps1` to create the numbered, single-file Windows release.
 
-The current release is `dist/Shoot Recorder C# 001.exe`. Future builds increment the
+The current release is `dist/Shoot Recorder C# 003.exe`. Future builds increment the
 three-digit suffix so release files remain easy to identify.

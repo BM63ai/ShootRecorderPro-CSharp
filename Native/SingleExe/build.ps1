@@ -15,7 +15,7 @@ Compress-Archive -Path (Join-Path $nativeDir 'bin\Release\ui') -DestinationPath 
 $msbuild='C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe'
 & $msbuild (Join-Path $singleDir 'ShootRecorderPro.SingleExe.csproj') /t:Rebuild /p:Configuration=Release /verbosity:minimal
 if($LASTEXITCODE-ne 0){throw 'Single EXE build failed.'}
-$buildNumber='001'
+$buildNumber='003'
 $releaseName="Shoot Recorder C# $buildNumber.exe"
 $dist=Join-Path $nativeDir ("..\dist\"+$releaseName)
 Copy-Item -LiteralPath (Join-Path $singleDir ("bin\Release\"+$releaseName)) -Destination $dist -Force

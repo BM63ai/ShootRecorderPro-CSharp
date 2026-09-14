@@ -20,7 +20,7 @@ namespace ShootRecorderPro.Native
 
         internal MainForm()
         {
-            Text = "Shoot Recorder C# 001";
+            Text = "Shoot Recorder C# 003";
             string initialUiPath = Environment.GetEnvironmentVariable("SHOOT_RECORDER_NATIVE_UI_PATH");
             if (String.IsNullOrWhiteSpace(initialUiPath)) initialUiPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ui");
             using (var iconBitmap = new Bitmap(Path.Combine(initialUiPath, "icon-512.png")))
@@ -63,6 +63,20 @@ namespace ShootRecorderPro.Native
             await browser.EnsureCoreWebView2Async(null);
             if (!String.IsNullOrWhiteSpace(smokePath)) File.AppendAllText(smokePath, "\nWEBVIEW");
             if (browser.CoreWebView2 == null) throw new InvalidOperationException("WebView2 initialization completed without a CoreWebView2 instance.");
+            browser.CoreWebView2.DownloadStarting += delegate(object sender, CoreWebView2DownloadStartingEventArgs args)
+            {
+                using (var dialog = new SaveFileDialog())
+                {
+                    dialog.Title = "Save Shoot Recorder JSON";
+                    dialog.Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*";
+                    dialog.DefaultExt = "json";
+                    dialog.AddExtension = true;
+                    dialog.FileName = Path.GetFileName(args.ResultFilePath);
+                    if (dialog.ShowDialog(this) == DialogResult.OK) args.ResultFilePath = dialog.FileName;
+                    else args.Cancel = true;
+                    args.Handled = true;
+                }
+            };
             browser.CoreWebView2.NavigationCompleted += delegate(object sender, CoreWebView2NavigationCompletedEventArgs args)
             {
                 ApplyDisplayScale();

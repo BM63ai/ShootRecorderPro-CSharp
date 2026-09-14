@@ -30,6 +30,7 @@
     <Content Include="..\icon-512.png"><Link>ui\icon-512.png</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
     <Content Include="..\icon.svg"><Link>ui\icon.svg</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
     <Content Include="..\index.html"><Link>ui\index.html</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="..\data-model.js"><Link>ui\data-model.js</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
     <Content Include="..\manifest.webmanifest"><Link>ui\manifest.webmanifest</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
     <Content Include="..\script.js"><Link>ui\script.js</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
     <Content Include="..\style.css"><Link>ui\style.css</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>

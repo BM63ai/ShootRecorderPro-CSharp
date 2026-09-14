@@ -1,5 +1,7 @@
 "use strict";
 
+const CurrentDataModel = globalThis.ShootRecorderDataModel || (typeof require === "function" ? require("./data-model.js") : null);
+
 const DB_NAME = "shoot_recorder_db";
 const DB_VERSION = 3;
 const STORE = "shoots";
@@ -79,6 +81,24 @@ let pendingLeaveAction = null;
 let customMenuState = null;
 let imageGallery = [];
 let imageGalleryIndex = 0;
+let directoryEditReturn = null;
+
+function directoryScroller() {
+  const view = $("directoryView");
+  return view.scrollHeight > view.clientHeight + 1 ? view : document.scrollingElement;
+}
+function directoryScrollTop() { return directoryScroller()?.scrollTop || 0; }
+function updateDirectoryTopButton() {
+  const button = $("directoryTopBtn");
+  if (button) button.hidden = !$("directoryView").classList.contains("active") || directoryScrollTop() < 240;
+}
+function restoreDirectoryPosition(position) {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const scroller = directoryScroller();
+    if (scroller) scroller.scrollTop = position;
+    updateDirectoryTopButton();
+  }));
+}
 
 function updateNewEntryState() {
   const button = $("newEntryBtn");
@@ -186,20 +206,17 @@ async function getOne(id) { const value = await store("readonly", os => os.get(i
 const putOne = value => store("readwrite", os => os.put(value));
 const removeOne = id => store("readwrite", os => os.delete(id));
 function normaliseRecord(record = {}) {
-  const category = CATEGORIES[record.category] ? record.category : "model";
-  const fields = { ...(record.fields || {}) };
-  Object.entries(record).forEach(([key, value]) => {
-    if (!["id", "category", "fields", "photos", "notes", "createdAt", "updatedAt", "dataVersion"].includes(key) && fields[key] === undefined) fields[key] = value;
-  });
-  ["title", "client", "date", "studio", "location", "modelName", "imageCount", "videoCount", "startTime", "endTime", "shootNotes"].forEach(key => {
-    if (fields[key] === undefined && record[key] !== undefined) fields[key] = record[key];
-  });
-  if (fields.totalImages === undefined) fields.totalImages = fields.imageCount || "";
-  if (fields.totalVideos === undefined) fields.totalVideos = fields.videoCount || "";
-  return { ...record, category, fields, notes: record.notes ?? fields.shootNotes ?? "", photos: Array.isArray(record.photos) ? record.photos.slice(0, 4) : [], dataVersion: DATA_VERSION };
+  return CurrentDataModel.toCurrentRecord(record, CATEGORIES, DATA_VERSION);
+}
+async function migrateStoredRecords() {
+  for (const item of await getAll()) {
+    const source = await getOne(item.id);
+    const current = normaliseRecord(source);
+    if (JSON.stringify(source) !== JSON.stringify(current)) await putOne(current);
+  }
 }
 
-function showView(id) { closeCustomMenu(); views.forEach(v => $(v).classList.toggle("active", v === id)); $("appNav").hidden = id === "chooserView"; document.documentElement.classList.toggle("directory-open", id === "directoryView"); document.body.classList.toggle("directory-open", id === "directoryView"); window.scrollTo(0, 0); }
+function showView(id) { closeCustomMenu(); views.forEach(v => $(v).classList.toggle("active", v === id)); $("appNav").hidden = id === "chooserView"; document.documentElement.classList.toggle("directory-open", id === "directoryView"); document.body.classList.toggle("directory-open", id === "directoryView"); window.scrollTo(0, 0); updateDirectoryTopButton(); }
 function toast(message) { const el = $("toast"); el.textContent = message; el.classList.add("show"); clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove("show"), 2600); }
 function padDatePart(value) { return String(value).padStart(2, "0"); }
 function todayISO() { const now = new Date(); return `${now.getFullYear()}-${padDatePart(now.getMonth() + 1)}-${padDatePart(now.getDate())}`; }
@@ -310,7 +327,7 @@ function collectRecord() {
   [...schema.details, ...schema.equipment].forEach(field => fields[field.id] = $(`field-${field.id}`).value.trim());
   return { id: $("recordId").value || `${Date.now().toString(36)}-${crypto.randomUUID?.() || Math.random().toString(36).slice(2)}`, category: currentCategory, dataVersion: DATA_VERSION, fields, notes: $("notes").value.trim(), photos: photos.filter(Boolean), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
 }
-async function saveCurrent(event) { event?.preventDefault(); if (!$("shootForm").reportValidity()) return; const previous = $("recordId").value ? await getOne($("recordId").value) : null; const fresh = collectRecord(); const record = previous ? { ...previous, ...fresh, fields: { ...(previous.fields || {}), ...fresh.fields }, createdAt: previous.createdAt || fresh.createdAt } : fresh; await putOne(record); rememberRecordCustomValues(record); $("recordId").value = record.id; formDirty = false; updateNewEntryState(); toast(`${CATEGORIES[currentCategory].name} record saved`); }
+async function saveCurrent(event) { event?.preventDefault(); if (!$("shootForm").reportValidity()) return; const previous = $("recordId").value ? normaliseRecord(await getOne($("recordId").value)) : null; const fresh = collectRecord(); const record = normaliseRecord(previous ? { ...fresh, id: previous.id, createdAt: previous.createdAt || fresh.createdAt } : fresh); await putOne(record); rememberRecordCustomValues(record); $("recordId").value = record.id; formDirty = false; updateNewEntryState(); if (directoryEditReturn?.id === record.id) { const position = directoryEditReturn.scrollTop; directoryEditReturn = null; showView("directoryView"); await renderDirectory(); restoreDirectoryPosition(position); } toast(`${CATEGORIES[currentCategory].name} record saved`); }
 function formatDate(value) { if (!value) return "Not recorded"; const d = new Date(`${value}T12:00:00`); return Number.isNaN(d.valueOf()) ? value : new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(d); }
 async function renderDirectory() {
   const records = (await Promise.all((await getAll()).map(item => getOne(item.id)))).map(normaliseRecord).sort((a,b) => String(b.fields.date || b.updatedAt).localeCompare(String(a.fields.date || a.updatedAt)));
@@ -319,14 +336,14 @@ async function renderDirectory() {
   $("directoryStatus").textContent = `${shown.length} of ${records.length} record${records.length === 1 ? "" : "s"}`;
   if (!shown.length) { $("recordList").innerHTML = `<div class="empty-state">No matching shoots saved yet.</div>`; return; }
   $("recordList").replaceChildren(...shown.map(record => {
-    const schema = CATEGORIES[record.category]; const card = document.createElement("article"); card.className = "record-card";
+    const schema = CATEGORIES[record.category]; const card = document.createElement("article"); card.className = "record-card"; card.dataset.recordId = record.id;
     const summaryKeys = record.category === "model" ? MODEL_DIRECTORY_FIELDS : [...schema.details, ...schema.equipment].filter(field => record.fields[field.id]).slice(1, 7);
     card.innerHTML = `<div class="record-head"><div><span class="category-badge">${schema.name}</span><h2>${escapeHtml(record.fields.title || "Untitled shoot")}</h2><p>${formatDate(record.fields.date)}</p></div><div class="record-actions"><button class="edit">Edit</button><button class="delete danger">Delete</button></div></div><dl>${summaryKeys.map(field => `<div><dt>${field.label}</dt><dd>${escapeHtml(field.id === "date" ? formatDate(record.fields.date) : record.fields[field.id] || "Not recorded")}</dd></div>`).join("")}</dl><div class="record-photos">${record.photos.map((src,i) => `<img src="${src}" alt="Shoot image ${i+1}">`).join("")}</div>`;
     card.querySelector(".edit").addEventListener("click", () => editRecord(record.id)); card.querySelector(".delete").addEventListener("click", async () => { if (confirm(`Delete “${record.fields.title || "Untitled shoot"}”?`)) { await removeOne(record.id); await renderDirectory(); toast("Record deleted"); } });
     card.querySelectorAll(".record-photos img").forEach((img, index) => img.addEventListener("click", () => openImageGallery(record.photos, index))); return card;
   }));
 }
-async function editRecord(id) { const record = normaliseRecord(await getOne(id)); $("recordId").value = record.id; photos = [...record.photos, null, null, null, null].slice(0,4); renderForm(record.category, { ...record.fields, __notes: record.notes }); $("recordId").value = record.id; updateNewEntryState(); showView("formView"); }
+async function editRecord(id) { directoryEditReturn = { id, scrollTop: directoryScrollTop() }; const record = normaliseRecord(await getOne(id)); $("recordId").value = record.id; photos = [...record.photos, null, null, null, null].slice(0,4); renderForm(record.category, { ...record.fields, __notes: record.notes }); $("recordId").value = record.id; updateNewEntryState(); showView("formView"); }
 function escapeHtml(value) { const div = document.createElement("div"); div.textContent = value ?? ""; return div.innerHTML; }
 function showGuide() { const schema = CATEGORIES[currentCategory]; $("guideTitle").textContent = `${schema.name} Field Guide`; $("guideContent").innerHTML = [...schema.details, ...schema.equipment].map(field => `<section><h3>${field.label}${field.required ? " *" : ""}</h3><p><strong>Type:</strong> ${field.type}${field.defaultValue ? ` · <strong>Default:</strong> ${field.defaultValue}` : ""}${field.options.length ? `<br><strong>Options:</strong> ${field.options.join(", ")}` : ""}</p></section>`).join("") + `<section><h3>${schema.notes}</h3><p>Free text notes, up to 1,000 characters.</p></section><section><h3>${schema.images}</h3><p>Up to four representative images, compressed and stored locally.</p></section>`; $("guideDialog").showModal(); }
 function updateExportScope() { const category = exportCategoryScope && CATEGORIES[exportCategoryScope]; $("exportBtn").textContent = category ? `Save ${category.name} Data` : "Save Full Database"; $("exportScope").textContent = category ? `This backup will contain ${category.name} records only.` : "This backup will contain records from all photography types."; }
@@ -348,6 +365,10 @@ function bind() {
     if (event.key === "ArrowRight") { event.preventDefault(); showGalleryImage(imageGalleryIndex + 1); }
   });
   document.addEventListener("wheel", event => { if ($("imageDialog").open) event.preventDefault(); }, { passive: false });
+  $("largeImage").addEventListener("click", () => showGalleryImage(imageGalleryIndex + 1));
+  $("directoryTopBtn").addEventListener("click", () => directoryScroller()?.scrollTo({ top: 0, behavior: "smooth" }));
+  $("directoryView").addEventListener("scroll", updateDirectoryTopButton, { passive: true });
+  window.addEventListener("scroll", updateDirectoryTopButton, { passive: true });
   window.addEventListener("resize", closeCustomMenu); window.addEventListener("scroll", closeCustomMenu, true);
   [["dateDayPrev", "day", -1], ["dateDayNext", "day", 1], ["dateMonthPrev", "month", -1], ["dateMonthNext", "month", 1], ["dateYearPrev", "year", -1], ["dateYearNext", "year", 1]].forEach(([id, part, delta]) => $(id).addEventListener("click", () => changeDatePart(part, delta)));
   $("datePickerCancel").addEventListener("click", closeDatePicker); $("datePickerApply").addEventListener("click", applyDatePicker);
@@ -371,6 +392,7 @@ function bind() {
   $("guideBtn").addEventListener("click", showGuide); $("closeGuideBtn").addEventListener("click", () => $("guideDialog").close()); $("closeImageBtn").addEventListener("click", closeImageGallery); $("imageDialog").addEventListener("close", () => { imageGallery = []; imageGalleryIndex = 0; });
 }
 async function init() {
-  renderChooser(); $("categoryFilter").append(new Option("All photography types", ""), ...Object.entries(CATEGORIES).map(([id, item]) => new Option(item.name, id))); bind(); updateNewEntryState(); await openDb(); await migrateLegacy(); (await getAll()).map(normaliseRecord).forEach(rememberRecordCustomValues);
+  renderChooser(); $("categoryFilter").append(new Option("All photography types", ""), ...Object.entries(CATEGORIES).map(([id, item]) => new Option(item.name, id))); bind(); updateNewEntryState(); await openDb(); await migrateLegacy(); await migrateStoredRecords(); (await getAll()).map(normaliseRecord).forEach(rememberRecordCustomValues);
 }
-init().catch(error => { console.error(error); alert("Shoot Recorder Pro could not open its local database."); });
+if (typeof module === "object" && module.exports) module.exports = { CATEGORIES, DATA_VERSION, normaliseRecord };
+else init().catch(error => { console.error(error); alert("Shoot Recorder Pro could not open its local database."); });

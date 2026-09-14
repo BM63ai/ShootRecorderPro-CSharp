@@ -13,3 +13,4 @@ Native/SingleExe/ui.zip
 Native/SingleExe/payload.zip
 Native/SingleExe/*smoke*.txt
 Native/SingleExe/GenerateIcon.exe
+tests/results/

@@ -11,7 +11,7 @@ namespace ShootRecorderPro.Native {
     Environment.SetEnvironmentVariable("SHOOT_RECORDER_NATIVE_UI_PATH",Path.Combine(root,"ui")); RunApplication();
    } catch(Exception ex) {
     string log=Path.Combine(Path.GetTempPath(),"Shoot Recorder Pro startup error.txt"); try{File.WriteAllText(log,ex.ToString());}catch{}
-    MessageBox.Show(ex.Message+"\n\nDetails: "+log,"Shoot Recorder C# 001 startup error",MessageBoxButtons.OK,MessageBoxIcon.Error);
+    MessageBox.Show(ex.Message+"\n\nDetails: "+log,"Shoot Recorder C# 003 startup error",MessageBoxButtons.OK,MessageBoxIcon.Error);
    }
   }
   static void RunApplication(){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new MainForm());}
