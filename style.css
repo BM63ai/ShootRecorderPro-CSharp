@@ -76,37 +76,6 @@ select.placeholder-selected option{color:var(--text);-webkit-text-fill-color:var
   #clearImagesBtn{min-height:32px;padding:5px 10px;font-size:.7rem}
 }
 
-/* Preserve every shoot image's full aspect ratio on first render and in Directory. */
-#formView .photo-preview img{
-  display:block!important;
-  width:auto!important;
-  height:auto!important;
-  max-width:100%!important;
-  max-height:100%!important;
-  object-fit:contain!important;
-  object-position:center!important;
-}
-.record-photos img{
-  object-fit:contain!important;
-  object-position:center!important;
-}
-#imageDialog{overscroll-behavior:contain}
-#imageDialog #largeImage{
-  display:block;
-  width:auto;
-  height:auto;
-  max-width:100%;
-  max-height:75vh;
-  margin:auto;
-  object-fit:contain;
-  object-position:center;
-  touch-action:pan-y;
-  user-select:none;
-  -webkit-user-select:none;
-  -webkit-user-drag:none;
-  cursor:pointer;
-}
-
 /* Final toolbar contract: all eight actions remain visible and identically sized. */
 @media(min-width:761px){
   .topbar nav{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:6px!important}
@@ -259,7 +228,6 @@ input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-e
 #largeImage{cursor:pointer}
 .directory-top{position:fixed;right:24px;bottom:24px;z-index:90;border-color:var(--green);background:var(--green2);box-shadow:0 5px 22px rgba(0,0,0,.45)}
 .directory-top[hidden]{display:none}
-.record-card>.record-actions{justify-content:flex-end;margin-top:10px}
 
 /* Shared date and time controls, matching the standard Shoot Recorder. */
 .date-display{cursor:pointer;text-align:center}

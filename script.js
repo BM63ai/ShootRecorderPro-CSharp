@@ -81,8 +81,6 @@ let pendingLeaveAction = null;
 let customMenuState = null;
 let imageGallery = [];
 let imageGalleryIndex = 0;
-let gallerySwipeStart = null;
-let gallerySwipeHandled = false;
 let directoryEditReturn = null;
 
 function directoryScroller() {
@@ -321,8 +319,6 @@ function closeImageGallery() {
   $("imageDialog").close();
   imageGallery = [];
   imageGalleryIndex = 0;
-  gallerySwipeStart = null;
-  gallerySwipeHandled = false;
   $("largeImage").removeAttribute("src");
 }
 function compressImage(file) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onerror = reject; reader.onload = () => { const img = new Image(); img.onerror = reject; img.onload = () => { const scale = Math.min(1, 1400 / Math.max(img.width, img.height)); const canvas = document.createElement("canvas"); canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale); canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height); resolve(canvas.toDataURL("image/jpeg", .8)); }; img.src = reader.result; }; reader.readAsDataURL(file); }); }
@@ -342,7 +338,7 @@ async function renderDirectory() {
   $("recordList").replaceChildren(...shown.map(record => {
     const schema = CATEGORIES[record.category]; const card = document.createElement("article"); card.className = "record-card"; card.dataset.recordId = record.id;
     const summaryKeys = record.category === "model" ? MODEL_DIRECTORY_FIELDS : [...schema.details, ...schema.equipment].filter(field => record.fields[field.id]).slice(1, 7);
-    card.innerHTML = `<div class="record-head"><div><span class="category-badge">${schema.name}</span><h2>${escapeHtml(record.fields.title || "Untitled shoot")}</h2><p>${formatDate(record.fields.date)}</p></div></div><dl>${summaryKeys.map(field => `<div><dt>${field.label}</dt><dd>${escapeHtml(field.id === "date" ? formatDate(record.fields.date) : record.fields[field.id] || "Not recorded")}</dd></div>`).join("")}</dl><div class="record-photos">${record.photos.map((src,i) => `<img src="${src}" alt="Shoot image ${i+1}">`).join("")}</div><div class="record-actions"><button class="edit">Edit</button><button class="delete danger">Delete</button></div>`;
+    card.innerHTML = `<div class="record-head"><div><span class="category-badge">${schema.name}</span><h2>${escapeHtml(record.fields.title || "Untitled shoot")}</h2><p>${formatDate(record.fields.date)}</p></div><div class="record-actions"><button class="edit">Edit</button><button class="delete danger">Delete</button></div></div><dl>${summaryKeys.map(field => `<div><dt>${field.label}</dt><dd>${escapeHtml(field.id === "date" ? formatDate(record.fields.date) : record.fields[field.id] || "Not recorded")}</dd></div>`).join("")}</dl><div class="record-photos">${record.photos.map((src,i) => `<img src="${src}" alt="Shoot image ${i+1}">`).join("")}</div>`;
     card.querySelector(".edit").addEventListener("click", () => editRecord(record.id)); card.querySelector(".delete").addEventListener("click", async () => { if (confirm(`Delete “${record.fields.title || "Untitled shoot"}”?`)) { await removeOne(record.id); await renderDirectory(); toast("Record deleted"); } });
     card.querySelectorAll(".record-photos img").forEach((img, index) => img.addEventListener("click", () => openImageGallery(record.photos, index))); return card;
   }));
@@ -369,33 +365,11 @@ function bind() {
     if (event.key === "ArrowRight") { event.preventDefault(); showGalleryImage(imageGalleryIndex + 1); }
   });
   document.addEventListener("wheel", event => { if ($("imageDialog").open) event.preventDefault(); }, { passive: false });
-  $("largeImage").addEventListener("pointerdown", event => {
-    if (!event.isPrimary || imageGallery.length < 2) return;
-    gallerySwipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
-    gallerySwipeHandled = false;
-    $("largeImage").setPointerCapture?.(event.pointerId);
-  });
-  $("largeImage").addEventListener("pointercancel", () => { gallerySwipeStart = null; });
-  $("largeImage").addEventListener("pointerup", event => {
-    if (!gallerySwipeStart || gallerySwipeStart.id !== event.pointerId) return;
-    const deltaX = event.clientX - gallerySwipeStart.x;
-    const deltaY = event.clientY - gallerySwipeStart.y;
-    gallerySwipeStart = null;
-    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.15) return;
-    gallerySwipeHandled = true;
-    showGalleryImage(imageGalleryIndex + (deltaX < 0 ? 1 : -1));
-  });
-  $("largeImage").addEventListener("click", () => {
-    if (gallerySwipeHandled) { gallerySwipeHandled = false; return; }
-    showGalleryImage(imageGalleryIndex + 1);
-  });
+  $("largeImage").addEventListener("click", () => showGalleryImage(imageGalleryIndex + 1));
   $("directoryTopBtn").addEventListener("click", () => directoryScroller()?.scrollTo({ top: 0, behavior: "smooth" }));
   $("directoryView").addEventListener("scroll", updateDirectoryTopButton, { passive: true });
   window.addEventListener("scroll", updateDirectoryTopButton, { passive: true });
-  window.addEventListener("resize", closeCustomMenu);
-  window.addEventListener("scroll", event => {
-    if (customMenuState && !customMenuState.panel.contains(event.target)) closeCustomMenu();
-  }, true);
+  window.addEventListener("resize", closeCustomMenu); window.addEventListener("scroll", closeCustomMenu, true);
   [["dateDayPrev", "day", -1], ["dateDayNext", "day", 1], ["dateMonthPrev", "month", -1], ["dateMonthNext", "month", 1], ["dateYearPrev", "year", -1], ["dateYearNext", "year", 1]].forEach(([id, part, delta]) => $(id).addEventListener("click", () => changeDatePart(part, delta)));
   $("datePickerCancel").addEventListener("click", closeDatePicker); $("datePickerApply").addEventListener("click", applyDatePicker);
   $("datePickerModal").addEventListener("click", event => { if (event.target === $("datePickerModal")) closeDatePicker(); });
